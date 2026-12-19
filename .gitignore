@@ -1,0 +1,25 @@
+# Dependencies
+node_modules
+
+# Production build outputs
+dist
+dist-ssr
+
+# Environment variables & secrets (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local & OS files
+*.local
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+coverage
+
+# Local QA & backup folders
+backup-before-polish-src/
+qa-screenshots/
