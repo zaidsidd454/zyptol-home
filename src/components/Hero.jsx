@@ -74,9 +74,10 @@ export default function Hero() {
 
   return (
     <>
+      {/* Top padding = announcement bar (44px) + navbar (80px) + breathing space */}
       <section
         id="top"
-        className="relative overflow-hidden bg-cream pb-16 pt-10 sm:pt-14 md:pb-24 md:pt-16 lg:pt-20"
+        className="relative overflow-hidden bg-cream pb-16 pt-36 sm:pt-40 md:pb-24 md:pt-44 lg:pt-48"
         style={{
           backgroundImage:
             'radial-gradient(circle at 82% 24%, rgba(168,185,154,0.22), transparent 44%), radial-gradient(circle at 12% 88%, rgba(184,101,59,0.08), transparent 40%)',

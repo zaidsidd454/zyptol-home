@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Menu, X, MessageCircle } from 'lucide-react';
 import { brand, navLinks, buildWhatsAppUrl } from '../data/brand';
 
-// Inline guards: global CSS (nav ul, li, a ...) in properties ko override nahi kar paayega.
+// Inline guards: global CSS in properties ko override nahi kar paayega.
 const listStyle = {
   display: 'flex',
   flexDirection: 'column',
@@ -87,13 +87,13 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-11 z-50 transition-all duration-300 ${
         scrolled || mobileOpen
           ? 'bg-cream/95 border-b border-forest/10 backdrop-blur-sm'
           : 'bg-cream/70 border-b border-transparent'
       }`}
     >
-      {/* Header: fixed, height 80px (h-20) */}
+      {/* Header: fixed, height 80px (h-20), announcement bar (44px) ke neeche */}
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
         {/* Official Brand Logo */}
         <a
@@ -111,7 +111,7 @@ export default function Navbar() {
           />
         </a>
 
-        {/* Desktop Navigation (unchanged) */}
+        {/* Desktop Navigation */}
         <nav className="hidden items-center gap-10 md:flex" aria-label="Primary navigation">
           {navLinks.map((link) => (
             <a
@@ -124,7 +124,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Desktop CTA (unchanged) */}
+        {/* Desktop CTA */}
         <div className="hidden items-center gap-6 md:flex">
           <a
             href="#prebook"
@@ -147,14 +147,14 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Drawer: header ke theek neeche (top-20 = 80px), column layout, scrollable */}
+      {/* Mobile Drawer: bar (44px) + header (80px) = 124px ke neeche */}
       {mobileOpen && (
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="fixed inset-x-0 top-20 flex flex-col overflow-y-auto overscroll-contain border-t border-forest/10 bg-cream px-6 pt-4 md:hidden"
+          className="fixed inset-x-0 top-[124px] flex flex-col overflow-y-auto overscroll-contain border-t border-forest/10 bg-cream px-6 pt-4 md:hidden"
           style={{
-            maxHeight: 'calc(100dvh - 80px)',
+            maxHeight: 'calc(100dvh - 124px)',
             paddingBottom: 'max(2rem, env(safe-area-inset-bottom))',
             WebkitOverflowScrolling: 'touch',
           }}
