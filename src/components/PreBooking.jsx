@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { ArrowDownRight, MessageCircle } from 'lucide-react';
 import { brand, buildWhatsAppUrl } from '../data/brand';
 
@@ -6,7 +7,7 @@ export default function PreBooking() {
   const generalUrl = buildWhatsAppUrl(brand.whatsapp.generalMessage);
 
   return (
-    <div id="prebook">
+    <div id="prebook" className="scroll-mt-[124px]">
       {/* Pre-Booking Experience */}
       <section className="bg-sage-muted/60 py-24 md:py-32">
         <div className="mx-auto max-w-4xl px-5 text-center sm:px-6 lg:px-10">
@@ -59,13 +60,13 @@ export default function PreBooking() {
           </h2>
 
           <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <a
-              href="#products"
+            <Link
+              to="/products"
               className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-forest px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-cream transition-all duration-300 hover:-translate-y-0.5 hover:bg-forest-light sm:w-auto"
             >
               Explore Our Products
               <ArrowDownRight className="h-4 w-4 text-sage-light" aria-hidden="true" />
-            </a>
+            </Link>
 
             {generalUrl && (
               <a

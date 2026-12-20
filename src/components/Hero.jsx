@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowDownRight, MessageCircle } from 'lucide-react';
 import {
   brand,
@@ -109,13 +110,13 @@ export default function Hero() {
 
             {/* Primary & Secondary CTAs */}
             <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
-              <a
-                href="#products"
+              <Link
+                to="/products"
                 className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-forest px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-cream shadow-[0_14px_30px_-14px_rgba(23,61,43,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-forest-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 sm:w-auto"
               >
                 Explore Our Range
                 <ArrowDownRight className="h-4 w-4 text-sage-light" aria-hidden="true" />
-              </a>
+              </Link>
 
               {waUrl && (
                 <a
@@ -199,7 +200,7 @@ export default function Hero() {
                   const isActive = idx === activeIndex;
                   const src =
                     product.id === 'natural-glass-cleaner'
-                      ? './images/products/glass-hero.webp'
+                      ? '/images/products/glass-hero.webp'
                       : product.image;
                   return (
                     <img

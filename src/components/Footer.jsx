@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { ArrowUp, MessageCircle } from 'lucide-react';
 import { brand, buildWhatsAppUrl } from '../data/brand';
 
@@ -11,19 +12,19 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-12 border-b border-cream/15 pb-16 sm:grid-cols-2 lg:grid-cols-12">
           {/* Column 1: Brand */}
           <div className="lg:col-span-4">
-            <a
-              href="#top"
+            <Link
+              to="/"
               className="inline-flex items-center transition-opacity hover:opacity-90"
               aria-label="ZYPTOL HOMES home"
             >
               <img
-                src="./assets/zyptol-logo-transparent.png"
+                src="/assets/zyptol-logo-transparent.png"
                 alt="ZYPTOL HOMES"
                 className="h-10 w-auto aspect-[3/1] object-contain sm:h-12"
                 loading="lazy"
                 decoding="async"
               />
-            </a>
+            </Link>
             <p className="mt-5 font-serif text-2xl font-normal italic text-cream/90">
               A Better Kind of Clean.
             </p>
@@ -39,28 +40,36 @@ export default function Footer() {
             </h3>
             <ul className="mt-5 space-y-3">
               <li>
-                <a
-                  href="#products"
+                <Link
+                  to="/"
                   className="text-sm font-light text-cream/75 transition-colors hover:text-cream"
                 >
-                  Shop
-                </a>
+                  Home
+                </Link>
               </li>
               <li>
-                <a
-                  href="#rooms"
+                <Link
+                  to="/about"
                   className="text-sm font-light text-cream/75 transition-colors hover:text-cream"
                 >
-                  Shop by Room
-                </a>
+                  About Us
+                </Link>
               </li>
               <li>
-                <a
-                  href="#concerns"
+                <Link
+                  to="/products"
                   className="text-sm font-light text-cream/75 transition-colors hover:text-cream"
                 >
-                  Shop by Concern
-                </a>
+                  Products
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/our-approach"
+                  className="text-sm font-light text-cream/75 transition-colors hover:text-cream"
+                >
+                  Our Approach
+                </Link>
               </li>
             </ul>
           </div>
@@ -72,20 +81,20 @@ export default function Footer() {
             </h3>
             <ul className="mt-5 space-y-3">
               <li>
-                <a
-                  href="#b2b"
+                <Link
+                  to="/contact#b2b"
                   className="text-sm font-light text-cream/75 transition-colors hover:text-cream"
                 >
                   B2B Enquiry
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#partnerships"
+                <Link
+                  to="/contact#partnerships"
                   className="text-sm font-light text-cream/75 transition-colors hover:text-cream"
                 >
                   Bottle Label Advertising
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -110,12 +119,12 @@ export default function Footer() {
                 </li>
               )}
               <li>
-                <a
-                  href="#contact"
+                <Link
+                  to="/contact"
                   className="text-sm font-light text-cream/75 transition-colors hover:text-cream"
                 >
-                  General Contact
-                </a>
+                  Contact Us
+                </Link>
               </li>
             </ul>
           </div>
@@ -126,13 +135,14 @@ export default function Footer() {
           <p>
             © {year} {brand.name}. All rights reserved.
           </p>
-          <a
-            href="#top"
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-cream/75 transition-colors hover:text-cream"
           >
             Back to Top
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+          </button>
         </div>
       </div>
     </footer>

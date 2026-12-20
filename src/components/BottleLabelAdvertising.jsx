@@ -7,7 +7,7 @@ export default function BottleLabelAdvertising() {
   return (
     <section
       id="partnerships"
-      className="border-y border-forest/10 bg-cream py-24 md:py-32"
+      className="scroll-mt-[124px] border-y border-forest/10 bg-cream py-24 md:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
@@ -16,7 +16,7 @@ export default function BottleLabelAdvertising() {
             <div className="relative overflow-hidden rounded-[2rem] border border-forest/10 bg-gradient-to-br from-[#FBF9F4] via-[#F2EDE2] to-[#E5EBE0] p-4 shadow-[0_24px_60px_-28px_rgba(15,42,29,0.24)] sm:p-6">
               <div className="overflow-hidden rounded-2xl bg-cream-light">
                 <img
-                  src="./images/products/glass-hero.webp"
+                  src="/images/products/glass-hero.webp"
                   alt="Illustrative mockup of Zyptol Home bottle representing label advertising placement opportunities"
                   width={900}
                   height={900}

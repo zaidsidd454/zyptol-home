@@ -10,10 +10,10 @@ const b2bCategories = [
 
 export default function B2BEnquiry() {
   const b2bUrl = buildWhatsAppUrl(brand.whatsapp.b2bMessage);
-  const showcaseImage = products[0]?.image || './images/products/floor.webp';
+  const showcaseImage = products[0]?.image || '/images/products/floor.webp';
 
   return (
-    <section id="b2b" className="bg-forest-dark py-24 text-cream md:py-32">
+    <section id="b2b" className="scroll-mt-[124px] bg-forest-dark py-24 text-cream md:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Editorial Column */}

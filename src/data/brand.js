@@ -1,9 +1,9 @@
 // Public product images served from /public/images/products/
-const productFloorImg = './images/products/floor.webp';
-const productToiletImg = './images/products/toilet.webp';
-const productDishImg = './images/products/dishwash.webp';
-const productSurfaceImg = './images/products/glass.webp';
-const productHandwashImg = './images/products/handwash.webp';
+const productFloorImg = '/images/products/floor.webp';
+const productToiletImg = '/images/products/toilet.webp';
+const productDishImg = '/images/products/dishwash.webp';
+const productSurfaceImg = '/images/products/glass.webp';
+const productHandwashImg = '/images/products/handwash.webp';
 
 export const brand = {
   name: 'Zyptol Home',
@@ -60,12 +60,11 @@ export function buildWhatsAppUrl(message) {
 }
 
 export const navLinks = [
-  { label: 'Shop', href: '#products' },
-  { label: 'Rooms', href: '#rooms' },
-  { label: 'Concerns', href: '#concerns' },
-  { label: 'B2B', href: '#b2b' },
-  { label: 'About', href: '#about' },
-  { label: 'Launch', href: '#launch' },
+  { label: 'Home', href: '/' },
+  { label: 'About Us', href: '/about' },
+  { label: 'Products', href: '/products' },
+  { label: 'Our Approach', href: '/our-approach' },
+  { label: 'Contact Us', href: '/contact' },
 ];
 
 // Bold D2C visual extras keyed by official product ID.

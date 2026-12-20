@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import { Menu, X, MessageCircle } from 'lucide-react';
 import { brand, navLinks, buildWhatsAppUrl } from '../data/brand';
 
@@ -96,42 +97,47 @@ export default function Navbar() {
       {/* Header: fixed, height 80px (h-20), announcement bar (44px) ke neeche */}
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
         {/* Official Brand Logo */}
-        <a
-          href="#top"
+        <Link
+          to="/"
           onClick={closeMenu}
           className="flex shrink-0 items-center transition-opacity hover:opacity-85"
           aria-label="ZYPTOL HOMES home"
         >
           <img
-            src="./assets/zyptol-logo-transparent.png"
+            src="/assets/zyptol-logo-transparent.png"
             alt="ZYPTOL HOMES"
             className="h-9 w-auto aspect-[3/1] object-contain sm:h-10 md:h-11"
             loading="eager"
             decoding="async"
-          />
-        </a>
+            />
+        </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-10 md:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-5 lg:gap-8 xl:gap-10 md:flex" aria-label="Primary navigation">
           {navLinks.map((link) => (
-            <a
+            <NavLink
               key={link.href}
-              href={link.href}
-              className="text-xs font-medium uppercase tracking-[0.18em] text-forest/75 transition-colors hover:text-forest"
+              to={link.href}
+              end={link.href === '/'}
+              className={({ isActive }) =>
+                `text-[11px] font-medium uppercase tracking-[0.14em] transition-colors hover:text-forest lg:text-xs lg:tracking-[0.16em] ${
+                  isActive ? 'text-forest' : 'text-forest/75'
+                }`
+              }
             >
               {link.label}
-            </a>
+            </NavLink>
           ))}
         </nav>
 
         {/* Desktop CTA */}
         <div className="hidden items-center gap-6 md:flex">
-          <a
-            href="#prebook"
+          <Link
+            to="/#prebook"
             className="border border-forest bg-forest px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-cream transition-colors hover:bg-forest-light"
           >
             Pre-book Now
-          </a>
+          </Link>
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -162,37 +168,42 @@ export default function Navbar() {
           <ul style={listStyle}>
             {navLinks.map((link) => (
               <li key={link.href} style={itemStyle} className="border-b border-forest/10 last:border-b-0">
-                <a
-                  href={link.href}
+                <NavLink
+                  to={link.href}
+                  end={link.href === '/'}
                   onClick={closeMenu}
                   style={linkStyle}
-                  className="min-h-[52px] py-3 font-serif text-2xl leading-tight text-forest transition-colors hover:text-earth"
+                  className={({ isActive }) =>
+                    `min-h-[52px] py-3 font-serif text-2xl leading-tight transition-colors hover:text-earth ${
+                      isActive ? 'text-earth' : 'text-forest'
+                    }`
+                  }
                 >
                   <NavIcon icon={link.icon} />
                   <span className="min-w-0 flex-1 break-words">{link.label}</span>
-                </a>
+                </NavLink>
               </li>
             ))}
           </ul>
 
           {/* Buttons: links ke neeche, vertical column */}
           <div className="mt-6 flex w-full flex-col gap-3" style={{ position: 'static' }}>
-            <a
-              href="#products"
+            <Link
+              to="/products"
               onClick={closeMenu}
               style={{ display: 'flex', position: 'static', width: '100%' }}
               className="min-h-[48px] items-center justify-center bg-forest px-6 py-3 text-center text-xs font-medium uppercase tracking-[0.16em] text-cream"
             >
               Products
-            </a>
-            <a
-              href="#prebook"
+            </Link>
+            <Link
+              to="/#prebook"
               onClick={closeMenu}
               style={{ display: 'flex', position: 'static', width: '100%' }}
               className="min-h-[48px] items-center justify-center border border-forest/30 px-6 py-3 text-center text-xs font-medium uppercase tracking-[0.16em] text-forest"
             >
               Pre-book Now
-            </a>
+            </Link>
             {waUrl && (
               <a
                 href={waUrl}
