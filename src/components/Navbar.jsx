@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, MessageCircle } from 'lucide-react';
 import { brand, navLinks, buildWhatsAppUrl } from '../data/brand';
 
@@ -50,6 +50,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const waUrl = buildWhatsAppUrl(brand.whatsapp.generalMessage);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -86,6 +87,17 @@ export default function Navbar() {
 
   const closeMenu = () => setMobileOpen(false);
 
+  // Close the drawer whenever the route changes.
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  // Logo: if already on the homepage, scroll back to the top.
+  const handleLogoClick = () => {
+    closeMenu();
+    if (pathname === '/') window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <header
       className={`fixed inset-x-0 top-11 z-50 transition-all duration-300 ${
@@ -99,7 +111,7 @@ export default function Navbar() {
         {/* Official Brand Logo */}
         <Link
           to="/"
-          onClick={closeMenu}
+          onClick={handleLogoClick}
           className="flex shrink-0 items-center transition-opacity hover:opacity-85"
           aria-label="ZYPTOL HOMES home"
         >
@@ -109,19 +121,21 @@ export default function Navbar() {
             className="h-9 w-auto aspect-[3/1] object-contain sm:h-10 md:h-11"
             loading="eager"
             decoding="async"
-            />
+          />
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-5 lg:gap-8 xl:gap-10 md:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-5 md:flex lg:gap-8 xl:gap-10" aria-label="Primary navigation">
           {navLinks.map((link) => (
             <NavLink
               key={link.href}
               to={link.href}
               end={link.href === '/'}
               className={({ isActive }) =>
-                `text-[11px] font-medium uppercase tracking-[0.14em] transition-colors hover:text-forest lg:text-xs lg:tracking-[0.16em] ${
-                  isActive ? 'text-forest' : 'text-forest/75'
+                `border-b pb-1 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors hover:text-forest lg:text-xs lg:tracking-[0.18em] ${
+                  isActive
+                    ? 'border-earth text-forest'
+                    : 'border-transparent text-forest/75'
                 }`
               }
             >
@@ -133,7 +147,7 @@ export default function Navbar() {
         {/* Desktop CTA */}
         <div className="hidden items-center gap-6 md:flex">
           <Link
-            to="/#prebook"
+            to="/contact#prebook"
             className="border border-forest bg-forest px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-cream transition-colors hover:bg-forest-light"
           >
             Pre-book Now
@@ -189,18 +203,10 @@ export default function Navbar() {
           {/* Buttons: links ke neeche, vertical column */}
           <div className="mt-6 flex w-full flex-col gap-3" style={{ position: 'static' }}>
             <Link
-              to="/products"
+              to="/contact#prebook"
               onClick={closeMenu}
               style={{ display: 'flex', position: 'static', width: '100%' }}
               className="min-h-[48px] items-center justify-center bg-forest px-6 py-3 text-center text-xs font-medium uppercase tracking-[0.16em] text-cream"
-            >
-              Products
-            </Link>
-            <Link
-              to="/#prebook"
-              onClick={closeMenu}
-              style={{ display: 'flex', position: 'static', width: '100%' }}
-              className="min-h-[48px] items-center justify-center border border-forest/30 px-6 py-3 text-center text-xs font-medium uppercase tracking-[0.16em] text-forest"
             >
               Pre-book Now
             </Link>

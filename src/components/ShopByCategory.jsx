@@ -1,4 +1,5 @@
 import { ArrowRight, Droplets, Home, Sparkles, Utensils } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const categories = [
   {
@@ -44,13 +45,13 @@ export default function ShopByCategory() {
               Shop by Category
             </h2>
           </div>
-          <a
-            href="#products"
+          <Link
+            to="/products"
             className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-forest transition-colors hover:text-earth"
           >
             View All 5 Essentials
             <ArrowRight className="h-3.5 w-3.5" />
-          </a>
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">

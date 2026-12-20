@@ -2,7 +2,7 @@ export default function MissionVision() {
   return (
     <section
       id="mission"
-      className="border-y border-forest/10 bg-cream py-24 md:py-32"
+      className="border-y border-forest/10 bg-cream py-16 sm:py-20 md:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
         <div className="mb-14 max-w-2xl">

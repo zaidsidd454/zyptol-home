@@ -31,7 +31,7 @@ const enquiryPaths = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="bg-cream-light py-24 md:py-32">
+    <section id="contact" className="bg-cream-light py-16 sm:py-20 md:py-32">
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-10">
         {/* Left Column: Heading, Copy & Three Enquiry Paths */}
         <div className="lg:col-span-6">

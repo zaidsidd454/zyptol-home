@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom';
 import { ArrowUp, MessageCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { brand, buildWhatsAppUrl } from '../data/brand';
 
 export default function Footer() {
@@ -8,10 +8,10 @@ export default function Footer() {
 
   return (
     <footer className="bg-forest-dark text-cream">
-      <div className="mx-auto max-w-7xl px-5 pb-12 pt-20 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-12 border-b border-cream/15 pb-16 sm:grid-cols-2 lg:grid-cols-12">
+      <div className="mx-auto max-w-7xl px-5 pb-10 pt-14 sm:pb-12 sm:pt-20 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-cream/15 pb-12 sm:gap-12 sm:pb-16 lg:grid-cols-12">
           {/* Column 1: Brand */}
-          <div className="lg:col-span-4">
+          <div className="col-span-2 lg:col-span-4">
             <Link
               to="/"
               className="inline-flex items-center transition-opacity hover:opacity-90"
@@ -41,34 +41,26 @@ export default function Footer() {
             <ul className="mt-5 space-y-3">
               <li>
                 <Link
-                  to="/"
-                  className="text-sm font-light text-cream/75 transition-colors hover:text-cream"
-                >
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/about"
-                  className="text-sm font-light text-cream/75 transition-colors hover:text-cream"
-                >
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link
                   to="/products"
                   className="text-sm font-light text-cream/75 transition-colors hover:text-cream"
                 >
-                  Products
+                  Shop
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/our-approach"
+                  to="/our-approach#rooms"
                   className="text-sm font-light text-cream/75 transition-colors hover:text-cream"
                 >
-                  Our Approach
+                  Shop by Room
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/our-approach#concerns"
+                  className="text-sm font-light text-cream/75 transition-colors hover:text-cream"
+                >
+                  Shop by Concern
                 </Link>
               </li>
             </ul>
@@ -100,7 +92,7 @@ export default function Footer() {
           </div>
 
           {/* Column 4: Connect */}
-          <div className="lg:col-span-2">
+          <div className="col-span-2 sm:col-span-1 lg:col-span-2">
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-sage-light">
               Connect
             </h3>
@@ -123,7 +115,7 @@ export default function Footer() {
                   to="/contact"
                   className="text-sm font-light text-cream/75 transition-colors hover:text-cream"
                 >
-                  Contact Us
+                  General Contact
                 </Link>
               </li>
             </ul>

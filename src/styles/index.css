@@ -44,7 +44,7 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-forest px-8 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-cream transition-all duration-300 hover:-translate-y-0.5 hover:bg-forest-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2;
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-forest px-8 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-cream transition-all duration-300 hover:-translate-y-0.5 hover:bg-forest-light active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2;
   }
 
   .btn-secondary {

@@ -10,7 +10,7 @@ const iconMap = {
 
 export default function WhyChooseUs() {
   return (
-    <section id="values" className="bg-cream-light py-24 md:py-32">
+    <section id="values" className="bg-cream-light py-16 sm:py-20 md:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="max-w-2xl">
           <p className="mb-4 text-xs font-medium uppercase tracking-[0.22em] text-earth">

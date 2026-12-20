@@ -1,15 +1,15 @@
-import { Link } from 'react-router-dom';
 import { ArrowDownRight, MessageCircle } from 'lucide-react';
 import { brand, buildWhatsAppUrl } from '../data/brand';
+import { Link } from 'react-router-dom';
 
 export default function PreBooking() {
   const prebookUrl = buildWhatsAppUrl(brand.whatsapp.defaultMessage);
   const generalUrl = buildWhatsAppUrl(brand.whatsapp.generalMessage);
 
   return (
-    <div id="prebook" className="scroll-mt-[124px]">
+    <div id="prebook">
       {/* Pre-Booking Experience */}
-      <section className="bg-sage-muted/60 py-24 md:py-32">
+      <section className="bg-sage-muted/60 py-16 sm:py-20 md:py-32">
         <div className="mx-auto max-w-4xl px-5 text-center sm:px-6 lg:px-10">
           <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.26em] text-earth">
             Pre-Booking Open
@@ -53,7 +53,7 @@ export default function PreBooking() {
       </section>
 
       {/* Final Promotional CTA */}
-      <section className="border-t border-forest/10 bg-cream py-20 md:py-24">
+      <section className="border-t border-forest/10 bg-cream py-14 sm:py-16 md:py-24">
         <div className="mx-auto max-w-5xl px-5 text-center sm:px-6 lg:px-10">
           <h2 className="font-serif text-4xl font-normal leading-tight text-forest sm:text-5xl">
             Ready for a Better Kind of Clean?

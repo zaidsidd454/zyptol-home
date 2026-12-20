@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import {
   buildProductPrebookMessage,
@@ -7,6 +6,7 @@ import {
   products,
 } from '../data/brand';
 import ProductDetailModal from './ProductDetailModal';
+import { Link } from 'react-router-dom';
 
 export default function Products() {
   const [selectedProduct, setSelectedProduct] = useState(null);
@@ -20,7 +20,7 @@ export default function Products() {
   };
 
   return (
-    <section id="products" className="scroll-mt-[124px] bg-cream py-24 md:py-32">
+    <section id="products" className="bg-cream py-16 sm:py-20 md:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
         {/* Editorial Section Header */}
         <div className="max-w-3xl">
@@ -205,7 +205,7 @@ export default function Products() {
                       </a>
                     ) : (
                       <Link
-                        to="/#prebook"
+                        to="/contact#prebook"
                         className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-cream hover:bg-forest-light"
                       >
                         Pre-book Interest

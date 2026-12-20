@@ -4,7 +4,7 @@ export default function Philosophy() {
   return (
     <section
       id="philosophy"
-      className="relative overflow-hidden bg-forest py-24 text-cream md:py-32"
+      className="relative overflow-hidden bg-forest py-16 text-cream sm:py-20 md:py-32"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-10">
         {/* Statement Column */}

@@ -1,12 +1,8 @@
 import { useEffect } from 'react';
 
-const DEFAULT_TITLE = 'Zyptol Home — Calm, Considered Home Care';
-
+// Sets a distinct browser-tab title per page.
 export default function usePageTitle(title) {
   useEffect(() => {
     document.title = title;
-    return () => {
-      document.title = DEFAULT_TITLE;
-    };
   }, [title]);
 }

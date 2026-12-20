@@ -94,7 +94,7 @@ export default function ShopByConcern() {
   return (
     <section
       id="concerns"
-      className="border-t border-forest/10 bg-cream-light py-24 md:py-32"
+      className="border-t border-forest/10 bg-cream-light py-16 sm:py-20 md:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
         {/* Editorial Header */}
@@ -227,7 +227,7 @@ export default function ShopByConcern() {
                   </div>
 
                   <a
-                    href={featuredWaUrl || '#products'}
+                    href={featuredWaUrl || '/products'}
                     target={featuredWaUrl ? '_blank' : undefined}
                     rel={featuredWaUrl ? 'noopener noreferrer' : undefined}
                     onClick={(e) => e.stopPropagation()}
@@ -311,7 +311,7 @@ export default function ShopByConcern() {
                     </p>
 
                     <a
-                      href={waUrl || '#products'}
+                      href={waUrl || '/products'}
                       target={waUrl ? '_blank' : undefined}
                       rel={waUrl ? 'noopener noreferrer' : undefined}
                       onClick={(e) => e.stopPropagation()}

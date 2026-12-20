@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// Root-absolute base so client-side routes (/about, /products, …) resolve
-// scripts, styles, and public assets from the domain root on Vercel.
+// Multi-page site served from the domain root (Vercel). Absolute asset paths keep images and
+// scripts loading correctly on every route and after a browser refresh.
 export default defineConfig({
   plugins: [react()],
   base: '/',

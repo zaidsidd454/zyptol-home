@@ -54,7 +54,7 @@ export default function CustomerReviews() {
   return (
     <section
       id="reviews"
-      className="border-t border-forest/10 bg-cream py-24 md:py-28"
+      className="border-t border-forest/10 bg-cream py-16 sm:py-20 md:py-28"
     >
       <div className="mx-auto max-w-5xl px-6 text-center lg:px-10">
         <p className="mb-3 text-xs font-medium uppercase tracking-[0.24em] text-earth">

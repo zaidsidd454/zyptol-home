@@ -9,6 +9,7 @@ import {
 import kitchenImg from '../assets/concern-kitchen-grease-clean.webp';
 import bathroomImg from '../assets/concern-bathroom-stains-clean.webp';
 import livingImg from '../assets/concern-floor-stains-clean.webp';
+import { Link } from 'react-router-dom';
 
 const roomMeta = {
   kitchen: {
@@ -56,7 +57,7 @@ export default function ShopByRoom() {
   return (
     <section
       id="rooms"
-      className="border-t border-forest/10 bg-cream-light py-24 md:py-32"
+      className="border-t border-forest/10 bg-cream-light py-16 sm:py-20 md:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
         {/* Editorial Heading */}
@@ -73,13 +74,13 @@ export default function ShopByRoom() {
             </p>
           </div>
 
-          <a
-            href="#products"
+          <Link
+            to="/products"
             className="inline-flex w-fit items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest underline decoration-forest/30 underline-offset-4 transition-colors hover:text-earth"
           >
             View All 5 Essentials
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          </Link>
         </div>
 
         {/* Asymmetric Editorial Room Showcase */}

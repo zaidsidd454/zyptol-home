@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { ArrowDownRight, MessageCircle } from 'lucide-react';
 import {
   brand,
@@ -7,6 +6,7 @@ import {
   buildWhatsAppUrl,
   products,
 } from '../data/brand';
+import { Link } from 'react-router-dom';
 
 function getTimeRemaining(targetISO) {
   const diff = new Date(targetISO).getTime() - Date.now();
@@ -78,7 +78,7 @@ export default function Hero() {
       {/* Top padding = announcement bar (44px) + navbar (80px) + breathing space */}
       <section
         id="top"
-        className="relative overflow-hidden bg-cream pb-16 pt-36 sm:pt-40 md:pb-24 md:pt-44 lg:pt-48"
+        className="relative overflow-hidden bg-cream pb-14 pt-36 sm:pb-16 sm:pt-40 md:pb-24 md:pt-44 lg:pt-48"
         style={{
           backgroundImage:
             'radial-gradient(circle at 82% 24%, rgba(168,185,154,0.22), transparent 44%), radial-gradient(circle at 12% 88%, rgba(184,101,59,0.08), transparent 40%)',
@@ -88,7 +88,7 @@ export default function Hero() {
           {/* Left Editorial Column */}
           <div className="motion-safe:animate-fade-up flex flex-col items-start text-left lg:col-span-6 lg:pr-6">
             {/* Launch Pill */}
-            <p className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-forest/15 bg-cream-light px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-forest">
+            <p className="mb-6 hidden items-center gap-2.5 rounded-full sm:inline-flex border border-forest/15 bg-cream-light px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-forest">
               <span
                 className="h-2 w-2 rounded-full transition-colors duration-500"
                 style={{ backgroundColor: activeProduct.accentColor || '#173D2B' }}
@@ -104,12 +104,12 @@ export default function Hero() {
             </h1>
 
             {/* Supporting Text */}
-            <p className="mt-6 max-w-lg text-base font-light leading-relaxed text-forest/80 sm:text-lg">
+            <p className="mt-4 max-w-lg text-base font-light sm:mt-6 leading-relaxed text-forest/80 sm:text-lg">
               Thoughtfully designed cleaning essentials for every corner of your home.
             </p>
 
             {/* Primary & Secondary CTAs */}
-            <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
+            <div className="mt-7 flex w-full flex-col gap-3 sm:mt-9 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
               <Link
                 to="/products"
                 className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-forest px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-cream shadow-[0_14px_30px_-14px_rgba(23,61,43,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-forest-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 sm:w-auto"
@@ -132,7 +132,7 @@ export default function Hero() {
             </div>
 
             {/* Slim Inline Launch Countdown */}
-            <div className="mt-10 w-full max-w-md border-t border-forest/15 pt-6">
+            <div className="mt-10 hidden w-full max-w-md border-t border-forest/15 pt-6 sm:block">
               {timeLeft.isLive ? (
                 <p
                   role="timer"

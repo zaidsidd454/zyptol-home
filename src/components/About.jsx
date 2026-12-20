@@ -2,7 +2,7 @@ import aboutSanctuaryImg from '../assets/about-sanctuary.jpg';
 
 export default function About() {
   return (
-    <section id="about" className="bg-cream-light py-24 md:py-32">
+    <section id="about" className="bg-cream-light py-16 sm:py-20 md:py-32">
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-10">
         {/* Large Editorial Lifestyle Imagery */}
         <div className="lg:col-span-6">

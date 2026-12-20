@@ -41,7 +41,7 @@ export default function LaunchCountdown() {
   return (
     <section
       id="launch"
-      className="bg-forest py-24 text-cream md:py-32"
+      className="bg-forest py-16 text-cream sm:py-20 md:py-32"
     >
       <div className="mx-auto max-w-6xl px-5 text-center sm:px-6 lg:px-10">
         <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-sage-light/30 bg-cream/5 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-sage-light">

@@ -1,31 +1,33 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
+// On route change: jump to top. On /route#id: scroll to that section once it has rendered
+// (pages are lazy-loaded, so the target may take a moment to appear).
 export default function ScrollToTop() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    let frame = 0;
-    let tries = 0;
+    if (!hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      return undefined;
+    }
 
-    const scroll = () => {
-      if (hash) {
-        const target = document.getElementById(hash.slice(1));
-        if (target) {
-          target.scrollIntoView();
-          return;
-        }
-        if (tries < 12) {
-          tries += 1;
-          frame = requestAnimationFrame(scroll);
-          return;
-        }
+    const id = decodeURIComponent(hash.slice(1));
+    let tries = 0;
+    let timer;
+
+    const tryScroll = () => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
       }
-      window.scrollTo(0, 0);
+      tries += 1;
+      if (tries < 40) timer = setTimeout(tryScroll, 50);
     };
 
-    frame = requestAnimationFrame(scroll);
-    return () => cancelAnimationFrame(frame);
+    tryScroll();
+    return () => clearTimeout(timer);
   }, [pathname, hash]);
 
   return null;
