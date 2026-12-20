@@ -1,10 +1,15 @@
 import { useState } from 'react';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
-import { buildProductPrebookMessage, buildWhatsAppUrl, products } from '../data/brand';
+import {
+  buildProductPrebookMessage,
+  buildWhatsAppUrl,
+  products,
+} from '../data/brand';
 import ProductDetailModal from './ProductDetailModal';
 
 export default function Products() {
   const [selectedProduct, setSelectedProduct] = useState(null);
+
   const [selectedSizes, setSelectedSizes] = useState(() =>
     Object.fromEntries(products.map((p) => [p.id, p.sizes?.[0] || '']))
   );
@@ -21,25 +26,31 @@ export default function Products() {
           <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.26em] text-earth">
             The Zyptol Collection
           </p>
+
           <h2 className="font-serif text-4xl font-normal leading-[1.06] tracking-[-0.015em] text-forest sm:text-5xl lg:text-6xl">
             Meet Your Everyday Cleaning Essentials.
           </h2>
+
           <p className="mt-5 max-w-xl text-base font-light leading-relaxed text-forest/75 sm:text-lg">
             Five thoughtful solutions. One beautifully clean home.
           </p>
         </div>
 
-        {/* Editorial Responsive Grid: 2 featured wide + 3 balanced on desktop */}
+        {/* Product Grid */}
         <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {products.map((product, index) => {
-            const activeSize = selectedSizes[product.id] || product.sizes?.[0] || '';
+            const activeSize =
+              selectedSizes[product.id] || product.sizes?.[0] || '';
+
             const waUrl = buildWhatsAppUrl(
               buildProductPrebookMessage(product.name, activeSize)
             );
+
             const priceLabel =
               product.price === null || product.price === undefined
                 ? 'Price at Launch'
                 : product.price;
+
             const isLeadRow = index < 2;
 
             return (
@@ -49,10 +60,12 @@ export default function Products() {
                   isLeadRow ? 'lg:col-span-6' : 'lg:col-span-4'
                 }`}
               >
-                {/* Product-Specific Tinted Image Stage */}
+                {/* Product Image Stage */}
                 <div
                   className="relative overflow-hidden p-5 sm:p-7"
-                  style={{ backgroundColor: product.accentLight || '#EFECE4' }}
+                  style={{
+                    backgroundColor: product.accentLight || '#EFECE4',
+                  }}
                 >
                   <div className="mb-4 flex items-center justify-between gap-3">
                     {product.tag ? (
@@ -67,7 +80,8 @@ export default function Products() {
                         {product.category}
                       </span>
                     )}
-                    <span className="font-serif text-sm tracking-wide text-forest/50">
+
+                    <span className="font-serif text-sm tracking-wide text-forest">
                       {product.code}
                     </span>
                   </div>
@@ -90,9 +104,9 @@ export default function Products() {
                   </button>
                 </div>
 
-                {/* Card Content */}
+                {/* Product Details */}
                 <div className="flex flex-1 flex-col p-6 sm:p-7">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-forest/55">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-forest">
                     {product.category}
                   </p>
 
@@ -100,10 +114,7 @@ export default function Products() {
                     {product.name}
                   </h3>
 
-                  <p
-                    className="mt-1.5 text-sm font-semibold"
-                    style={{ color: product.accentColor }}
-                  >
+                  <p className="mt-1.5 text-sm font-semibold text-forest">
                     {product.hook}
                   </p>
 
@@ -111,12 +122,13 @@ export default function Products() {
                     {product.description}
                   </p>
 
-                  {/* Interactive Size Selector */}
+                  {/* Size Selector */}
                   {product.sizes?.length > 0 && (
                     <div className="mt-6">
-                      <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-forest/55">
+                      <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-forest">
                         Size
                       </p>
+
                       <div
                         className="flex flex-wrap gap-2"
                         role="group"
@@ -124,11 +136,14 @@ export default function Products() {
                       >
                         {product.sizes.map((size) => {
                           const isSelected = size === activeSize;
+
                           return (
                             <button
                               key={size}
                               type="button"
-                              onClick={() => handleSizeSelect(product.id, size)}
+                              onClick={() =>
+                                handleSizeSelect(product.id, size)
+                              }
                               aria-pressed={isSelected}
                               style={
                                 isSelected
@@ -139,7 +154,7 @@ export default function Products() {
                                     }
                                   : undefined
                               }
-                              className={`min-h-[38px] rounded-full border px-4 py-1.5 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-1 ${
+                              className={`min-h-[44px] rounded-full border px-4 py-2 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-1 ${
                                 isSelected
                                   ? 'shadow-sm'
                                   : 'border-forest/20 bg-cream text-forest hover:border-forest/50'
@@ -153,15 +168,16 @@ export default function Products() {
                     </div>
                   )}
 
-                  {/* Price & Details Row */}
+                  {/* Price & Details */}
                   <div className="mt-6 flex items-center justify-between gap-4 border-t border-forest/10 pt-5">
-                    <span className="text-xs font-semibold uppercase tracking-[0.14em] text-forest/80">
+                    <span className="text-xs font-semibold uppercase tracking-[0.14em] text-forest">
                       {priceLabel}
                     </span>
+
                     <button
                       type="button"
                       onClick={() => setSelectedProduct(product)}
-                      className="text-xs font-semibold uppercase tracking-[0.14em] text-earth underline decoration-earth/40 underline-offset-4 transition-colors hover:text-forest"
+                      className="inline-flex min-h-[44px] items-center text-xs font-semibold uppercase tracking-[0.14em] text-earth underline decoration-earth/40 underline-offset-4 transition-colors hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2"
                     >
                       View Details
                     </button>
@@ -176,17 +192,26 @@ export default function Products() {
                         rel="noopener noreferrer"
                         className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-cream transition-colors hover:bg-forest-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2"
                       >
-                        <MessageCircle className="h-4 w-4 text-sage-light" aria-hidden="true" />
+                        <MessageCircle
+                          className="h-4 w-4 text-sage-light"
+                          aria-hidden="true"
+                        />
                         Pre-book on WhatsApp
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        <ArrowUpRight
+                          className="h-4 w-4"
+                          aria-hidden="true"
+                        />
                       </a>
                     ) : (
                       <a
                         href="#prebook"
-                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-cream transition-colors hover:bg-forest-light"
+                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-cream hover:bg-forest-light"
                       >
                         Pre-book Interest
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        <ArrowUpRight
+                          className="h-4 w-4"
+                          aria-hidden="true"
+                        />
                       </a>
                     )}
                   </div>
@@ -196,7 +221,7 @@ export default function Products() {
           })}
         </div>
 
-        <p className="mt-12 text-center text-[11px] uppercase tracking-[0.16em] text-forest/50">
+        <p className="mt-12 text-center text-[11px] uppercase tracking-[0.16em] text-forest">
           Illustrative mockups — final product packaging may vary.
         </p>
       </div>

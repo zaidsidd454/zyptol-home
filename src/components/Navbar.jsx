@@ -1,57 +1,105 @@
 import { useEffect, useState } from 'react';
-import { Menu, MessageCircle, X } from 'lucide-react';
-import { brand, buildWhatsAppUrl } from '../data/brand';
+import { Menu, X, MessageCircle } from 'lucide-react';
+import { brand, navLinks, buildWhatsAppUrl } from '../data/brand';
 
-const primaryLinks = [
-  { label: 'Shop', href: '#products' },
-  { label: 'Rooms', href: '#rooms' },
-  { label: 'Concerns', href: '#concerns' },
-  { label: 'B2B', href: '#b2b' },
-  { label: 'About', href: '#about' },
-];
+// Inline guards: global CSS (nav ul, li, a ...) in properties ko override nahi kar paayega.
+const listStyle = {
+  display: 'flex',
+  flexDirection: 'column',
+  position: 'static',
+  width: '100%',
+  margin: 0,
+  padding: 0,
+  listStyle: 'none',
+};
+
+const itemStyle = {
+  display: 'block',
+  position: 'static',
+  width: '100%',
+  margin: 0,
+  padding: 0,
+  float: 'none',
+};
+
+const linkStyle = {
+  display: 'flex',
+  alignItems: 'center',
+  flexDirection: 'row',
+  position: 'static',
+  width: '100%',
+  gap: '0.75rem',
+  transform: 'none',
+};
+
+// navLinks mein optional `icon` (lucide component) ho sakta hai.
+function NavIcon({ icon: Icon }) {
+  if (!Icon || (typeof Icon !== 'function' && typeof Icon !== 'object')) return null;
+  return (
+    <Icon
+      className="h-5 w-5 shrink-0 stroke-[1.6] text-earth"
+      style={{ position: 'static', flexShrink: 0 }}
+      aria-hidden="true"
+    />
+  );
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const waUrl = buildWhatsAppUrl(brand.whatsapp.defaultMessage);
+  const waUrl = buildWhatsAppUrl(brand.whatsapp.generalMessage);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Esc se band + desktop width (768px+) par auto-close
   useEffect(() => {
     if (!mobileOpen) return undefined;
-    const onKeyDown = (e) => {
+    const onKey = (e) => {
       if (e.key === 'Escape') setMobileOpen(false);
     };
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', onKeyDown);
+    const mq = window.matchMedia('(min-width: 768px)');
+    const onChange = (e) => {
+      if (e.matches) setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    mq.addEventListener?.('change', onChange);
     return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keydown', onKey);
+      mq.removeEventListener?.('change', onChange);
     };
   }, [mobileOpen]);
 
-  const handleNavClick = () => setMobileOpen(false);
+  // Menu khula ho to peeche ka page scroll na ho
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
+
+  const closeMenu = () => setMobileOpen(false);
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-colors duration-300 ${
-        scrolled
-          ? 'border-b border-forest/10 bg-cream/95 backdrop-blur-md'
-          : 'border-b border-transparent bg-cream/90 backdrop-blur-sm'
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || mobileOpen
+          ? 'bg-cream/95 border-b border-forest/10 backdrop-blur-sm'
+          : 'bg-cream/70 border-b border-transparent'
       }`}
     >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-5 sm:px-6 lg:px-10">
-        {/* LEFT: Official Brand Logo */}
+      {/* Header: fixed, height 80px (h-20) */}
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
+        {/* Official Brand Logo */}
         <a
           href="#top"
-          onClick={handleNavClick}
-          className="flex shrink-0 items-center transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2"
+          onClick={closeMenu}
+          className="flex shrink-0 items-center transition-opacity hover:opacity-85"
           aria-label="ZYPTOL HOMES home"
         >
           <img
@@ -63,50 +111,35 @@ export default function Navbar() {
           />
         </a>
 
-        {/* CENTER: Desktop Navigation */}
-        <nav
-          className="hidden items-center gap-8 lg:flex xl:gap-10"
-          aria-label="Primary navigation"
-        >
-          {primaryLinks.map((link) => (
+        {/* Desktop Navigation (unchanged) */}
+        <nav className="hidden items-center gap-10 md:flex" aria-label="Primary navigation">
+          {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-xs font-medium uppercase tracking-[0.18em] text-forest/75 transition-colors hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2"
+              className="text-xs font-medium uppercase tracking-[0.18em] text-forest/75 transition-colors hover:text-forest"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        {/* RIGHT: Desktop WhatsApp Pre-book CTA */}
-        <div className="hidden items-center lg:flex">
-          {waUrl ? (
-            <a
-              href={waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-cream transition-colors hover:bg-forest-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2"
-            >
-              <MessageCircle className="h-3.5 w-3.5 text-sage-light" aria-hidden="true" />
-              Pre-book on WhatsApp
-            </a>
-          ) : (
-            <a
-              href="#prebook"
-              className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-cream transition-colors hover:bg-forest-light"
-            >
-              Pre-book Now
-            </a>
-          )}
+        {/* Desktop CTA (unchanged) */}
+        <div className="hidden items-center gap-6 md:flex">
+          <a
+            href="#prebook"
+            className="border border-forest bg-forest px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-cream transition-colors hover:bg-forest-light"
+          >
+            Pre-book Now
+          </a>
         </div>
 
         {/* Mobile Menu Toggle */}
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-forest transition-colors hover:bg-forest/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center text-forest md:hidden"
           onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
         >
@@ -114,88 +147,68 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Full-Screen Navigation Drawer */}
-      <div
-        id="mobile-navigation"
-        aria-hidden={!mobileOpen}
-        className={`fixed inset-0 z-50 flex flex-col bg-cream transition-all duration-300 lg:hidden ${
-          mobileOpen
-            ? 'pointer-events-auto opacity-100'
-            : 'pointer-events-none opacity-0'
-        }`}
-      >
-        {/* Drawer Header */}
-        <div className="flex h-20 items-center justify-between border-b border-forest/10 px-5 sm:px-6">
-          <a
-            href="#top"
-            onClick={handleNavClick}
-            className="flex shrink-0 items-center"
-            aria-label="ZYPTOL HOMES home"
-          >
-            <img
-              src="./assets/zyptol-logo-transparent.png"
-              alt="ZYPTOL HOMES"
-              className="h-9 w-auto aspect-[3/1] object-contain sm:h-10"
-              loading="eager"
-              decoding="async"
-            />
-          </a>
-          <button
-            type="button"
-            onClick={() => setMobileOpen(false)}
-            aria-label="Close navigation menu"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-forest transition-colors hover:bg-forest/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-
-        {/* Drawer Links */}
+      {/* Mobile Drawer: header ke theek neeche (top-20 = 80px), column layout, scrollable */}
+      {mobileOpen && (
         <nav
+          id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="flex flex-1 flex-col justify-between overflow-y-auto px-6 py-10"
+          className="fixed inset-x-0 top-20 flex flex-col overflow-y-auto overscroll-contain border-t border-forest/10 bg-cream px-6 pt-4 md:hidden"
+          style={{
+            maxHeight: 'calc(100dvh - 80px)',
+            paddingBottom: 'max(2rem, env(safe-area-inset-bottom))',
+            WebkitOverflowScrolling: 'touch',
+          }}
         >
-          <ul className="flex flex-col divide-y divide-forest/10">
-            {primaryLinks.map((link) => (
-              <li key={link.href}>
+          <ul style={listStyle}>
+            {navLinks.map((link) => (
+              <li key={link.href} style={itemStyle} className="border-b border-forest/10 last:border-b-0">
                 <a
                   href={link.href}
-                  onClick={handleNavClick}
-                  className="block py-5 font-serif text-3xl font-normal text-forest transition-colors hover:text-[#B8653B]"
+                  onClick={closeMenu}
+                  style={linkStyle}
+                  className="min-h-[52px] py-3 font-serif text-2xl leading-tight text-forest transition-colors hover:text-earth"
                 >
-                  {link.label}
+                  <NavIcon icon={link.icon} />
+                  <span className="min-w-0 flex-1 break-words">{link.label}</span>
                 </a>
               </li>
             ))}
           </ul>
 
-          <div className="mt-10 space-y-3">
-            {waUrl ? (
+          {/* Buttons: links ke neeche, vertical column */}
+          <div className="mt-6 flex w-full flex-col gap-3" style={{ position: 'static' }}>
+            <a
+              href="#products"
+              onClick={closeMenu}
+              style={{ display: 'flex', position: 'static', width: '100%' }}
+              className="min-h-[48px] items-center justify-center bg-forest px-6 py-3 text-center text-xs font-medium uppercase tracking-[0.16em] text-cream"
+            >
+              Products
+            </a>
+            <a
+              href="#prebook"
+              onClick={closeMenu}
+              style={{ display: 'flex', position: 'static', width: '100%' }}
+              className="min-h-[48px] items-center justify-center border border-forest/30 px-6 py-3 text-center text-xs font-medium uppercase tracking-[0.16em] text-forest"
+            >
+              Pre-book Now
+            </a>
+            {waUrl && (
               <a
                 href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={handleNavClick}
-                className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-forest px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-cream transition-colors hover:bg-forest-light"
+                onClick={closeMenu}
+                style={{ display: 'flex', position: 'static', width: '100%' }}
+                className="min-h-[48px] items-center justify-center gap-2 rounded-full border border-forest/30 px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-forest"
               >
-                <MessageCircle className="h-4 w-4 text-sage-light" aria-hidden="true" />
-                Pre-book on WhatsApp
-              </a>
-            ) : (
-              <a
-                href="#prebook"
-                onClick={handleNavClick}
-                className="flex min-h-[52px] w-full items-center justify-center rounded-full bg-forest px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-cream"
-              >
-                Pre-book Now
+                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                Chat on WhatsApp
               </a>
             )}
-            <p className="text-center text-[11px] uppercase tracking-[0.18em] text-forest/55">
-              Launching {brand.launchDateLabel}
-            </p>
           </div>
         </nav>
-      </div>
+      )}
     </header>
   );
 }

@@ -8,7 +8,7 @@
   --zyptol-sage: #a8b99a;
   --zyptol-cream: #f6f2e9;
   --zyptol-cream-light: #fbf9f4;
-  --zyptol-earth: #9a7958;
+  --zyptol-earth: #76583e;
   --zyptol-terracotta: #b8653b;
 }
 
@@ -64,5 +64,41 @@
   .editorial-rule {
     height: 1px;
     background-color: rgba(23, 61, 43, 0.14);
+  }
+}
+/* Zyptol Home - Mobile Navigation Fix */
+@media (max-width: 767px) {
+  #mobile-navigation {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+
+  #mobile-navigation ul {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+
+  #mobile-navigation li {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    float: none !important;
+  }
+
+  #mobile-navigation li > a {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    position: static !important;
+    width: 100% !important;
+    min-height: 52px !important;
+    float: none !important;
+    transform: none !important;
   }
 }

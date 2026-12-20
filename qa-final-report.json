@@ -1,0 +1,1322 @@
+{
+  "url": "http://localhost:5173/",
+  "date": "2026-12-19T17:55:59.324Z",
+  "viewports": [
+    {
+      "name": "mobile-375",
+      "screenshot": "C:\\Users\\Asus\\OneDrive\\Desktop\\zeptol home\\qa-screenshots\\mobile-375.png",
+      "viewport": "375x812",
+      "documentWidth": 375,
+      "windowWidth": 375,
+      "horizontalOverflow": false,
+      "bodyWidth": 375,
+      "sectionCount": 9,
+      "sections": [
+        {
+          "id": "top",
+          "heading": "Quiet care for the home you love to live in.",
+          "text": "LAUNCHING 4 JANUARY 2027\n\nQuiet care for the home you love to live in.\n\nZyptol Home brings a serene, eco-conscious perspective to everyday home care—thoughtful essentials designed "
+        },
+        {
+          "id": "about",
+          "heading": "Everyday rituals, restored to simplicity.",
+          "text": "ABOUT ZYPTOL HOME\n\nEveryday rituals, restored to simplicity.\n\nWe believe the objects you reach for every morning should never feel like visual noise. Zyptol Home was born from a de"
+        },
+        {
+          "id": "mission",
+          "heading": "Mission & Vision",
+          "text": "PURPOSE & DIRECTION\n\nMission & Vision\n01 / OUR MISSION\nThoughtful essentials for calmer daily upkeep.\n\nTo offer a focused, eco-conscious range of everyday home-care products design"
+        },
+        {
+          "id": "products",
+          "heading": "Debut Essentials",
+          "text": "THE FIVE-PRODUCT COLLECTION\n\nDebut Essentials\n\nProduct visuals shown below are illustrative mockups—not final packaging photographs. Official specifications will be shared at launc"
+        },
+        {
+          "id": "values",
+          "heading": "Designed to bring ease, warmth, and intention to daily upkeep.",
+          "text": "BRAND VALUES\n\nDesigned to bring ease, warmth, and intention to daily upkeep.\n01\nIntended-Use Focus\n\nA focused five-product debut covering the essential routines of everyday home ca"
+        },
+        {
+          "id": "philosophy",
+          "heading": "",
+          "text": "BRAND PHILOSOPHY\n\n“A well-cared-for home should feel grounded, quiet, and deeply restorative—never rushed or overwhelmed.”\n\nInspired by the calm textures of nature—sage foliage, wa"
+        },
+        {
+          "id": "launch",
+          "heading": "Launching 4 January 2027",
+          "text": "OFFICIAL LAUNCH — IST\n\nLaunching 4 January 2027\n\nCounting down to 12:00 AM IST on 4 January 2027, when our debut five-product collection officially opens.\n\n15\nDAYS\n00\nHOURS\n33\nMINU"
+        },
+        {
+          "id": "prebook",
+          "heading": "Reserve your interest ahead of launch.",
+          "text": "EARLY ACCESS & PRE-BOOKING\n\nReserve your interest ahead of launch.\n\nPre-booking and general enquiries run through one centrally configured official WhatsApp line. Product-specific "
+        },
+        {
+          "id": "contact",
+          "heading": "Get in touch with Zyptol Home.",
+          "text": "CONTACT\n\nGet in touch with Zyptol Home.\n\nOfficial contact details, customer support email, and business location will be published here ahead of our 4 January 2027 launch.\n\nEmail\n\n"
+        }
+      ],
+      "imageCount": 10,
+      "brokenImages": [
+        {
+          "src": "http://localhost:5173/src/assets/philosophy-botanical.jpg",
+          "alt": "Botanical eucalyptus and sage leaves in soft morning mist",
+          "loaded": false,
+          "naturalWidth": 0
+        },
+        {
+          "src": "http://localhost:5173/assets/zyptol-logo.webp.jpeg",
+          "alt": "ZYPTOL HOMES",
+          "loaded": false,
+          "naturalWidth": 1600
+        }
+      ],
+      "logoCandidates": [
+        {
+          "src": "http://localhost:5173/assets/zyptol-logo.webp.jpeg",
+          "alt": "ZYPTOL HOMES",
+          "loaded": true,
+          "naturalWidth": 1600
+        },
+        {
+          "src": "http://localhost:5173/assets/zyptol-logo.webp.jpeg",
+          "alt": "ZYPTOL HOMES",
+          "loaded": false,
+          "naturalWidth": 1600
+        }
+      ],
+      "productCardCandidates": 0,
+      "countdownCandidates": [],
+      "footerPresent": true,
+      "footerText": "CONSIDERED CARE FOR EVERYDAY LIVING\n\nThoughtfully crafted home-care essentials launching 4 January 2027.\n\nNAVIGATION\nAbout\nMission\nProducts\nValues\nLaunch\nContact\nPre-book\nCONNECT\n\nOfficial social channels will be announced prior to launch.\n\n© 2026 Zyptol Home. All rights reserved.\n\nLAUNCH — 4 JANUARY 2027",
+      "footerLinks": [
+        {
+          "text": "",
+          "href": "#top"
+        },
+        {
+          "text": "About",
+          "href": "#about"
+        },
+        {
+          "text": "Mission",
+          "href": "#mission"
+        },
+        {
+          "text": "Products",
+          "href": "#products"
+        },
+        {
+          "text": "Values",
+          "href": "#values"
+        },
+        {
+          "text": "Launch",
+          "href": "#launch"
+        },
+        {
+          "text": "Contact",
+          "href": "#contact"
+        },
+        {
+          "text": "Pre-book",
+          "href": "#prebook"
+        }
+      ],
+      "contactLinks": [],
+      "links": [
+        {
+          "text": "ZYPTOL HOMES home",
+          "href": "#top",
+          "visible": true
+        },
+        {
+          "text": "About",
+          "href": "#about",
+          "visible": false
+        },
+        {
+          "text": "Mission",
+          "href": "#mission",
+          "visible": false
+        },
+        {
+          "text": "Products",
+          "href": "#products",
+          "visible": false
+        },
+        {
+          "text": "Values",
+          "href": "#values",
+          "visible": false
+        },
+        {
+          "text": "Launch",
+          "href": "#launch",
+          "visible": false
+        },
+        {
+          "text": "Contact",
+          "href": "#contact",
+          "visible": false
+        },
+        {
+          "text": "Pre-book Now",
+          "href": "#prebook",
+          "visible": false
+        },
+        {
+          "text": "EXPLORE PRODUCTS",
+          "href": "#products",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK NOW",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "ZYPTOL HOMES home",
+          "href": "#top",
+          "visible": true
+        },
+        {
+          "text": "About",
+          "href": "#about",
+          "visible": true
+        },
+        {
+          "text": "Mission",
+          "href": "#mission",
+          "visible": true
+        },
+        {
+          "text": "Products",
+          "href": "#products",
+          "visible": true
+        },
+        {
+          "text": "Values",
+          "href": "#values",
+          "visible": true
+        },
+        {
+          "text": "Launch",
+          "href": "#launch",
+          "visible": true
+        },
+        {
+          "text": "Contact",
+          "href": "#contact",
+          "visible": true
+        },
+        {
+          "text": "Pre-book",
+          "href": "#prebook",
+          "visible": true
+        }
+      ],
+      "buttons": [
+        {
+          "text": "",
+          "ariaLabel": "Open menu",
+          "title": "",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK ON WHATSAPP (PENDING OFFICIAL NUMBER)",
+          "ariaLabel": "",
+          "title": "Set brand.whatsapp.number in src/data/brand.js to activate WhatsApp pre-booking",
+          "visible": true
+        },
+        {
+          "text": "GENERAL ENQUIRY (PENDING)",
+          "ariaLabel": "",
+          "title": "",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "name": "mobile-430",
+      "screenshot": "C:\\Users\\Asus\\OneDrive\\Desktop\\zeptol home\\qa-screenshots\\mobile-430.png",
+      "viewport": "430x932",
+      "documentWidth": 430,
+      "windowWidth": 430,
+      "horizontalOverflow": false,
+      "bodyWidth": 430,
+      "sectionCount": 9,
+      "sections": [
+        {
+          "id": "top",
+          "heading": "Quiet care for the home you love to live in.",
+          "text": "LAUNCHING 4 JANUARY 2027\n\nQuiet care for the home you love to live in.\n\nZyptol Home brings a serene, eco-conscious perspective to everyday home care—thoughtful essentials designed "
+        },
+        {
+          "id": "about",
+          "heading": "Everyday rituals, restored to simplicity.",
+          "text": "ABOUT ZYPTOL HOME\n\nEveryday rituals, restored to simplicity.\n\nWe believe the objects you reach for every morning should never feel like visual noise. Zyptol Home was born from a de"
+        },
+        {
+          "id": "mission",
+          "heading": "Mission & Vision",
+          "text": "PURPOSE & DIRECTION\n\nMission & Vision\n01 / OUR MISSION\nThoughtful essentials for calmer daily upkeep.\n\nTo offer a focused, eco-conscious range of everyday home-care products design"
+        },
+        {
+          "id": "products",
+          "heading": "Debut Essentials",
+          "text": "THE FIVE-PRODUCT COLLECTION\n\nDebut Essentials\n\nProduct visuals shown below are illustrative mockups—not final packaging photographs. Official specifications will be shared at launc"
+        },
+        {
+          "id": "values",
+          "heading": "Designed to bring ease, warmth, and intention to daily upkeep.",
+          "text": "BRAND VALUES\n\nDesigned to bring ease, warmth, and intention to daily upkeep.\n01\nIntended-Use Focus\n\nA focused five-product debut covering the essential routines of everyday home ca"
+        },
+        {
+          "id": "philosophy",
+          "heading": "",
+          "text": "BRAND PHILOSOPHY\n\n“A well-cared-for home should feel grounded, quiet, and deeply restorative—never rushed or overwhelmed.”\n\nInspired by the calm textures of nature—sage foliage, wa"
+        },
+        {
+          "id": "launch",
+          "heading": "Launching 4 January 2027",
+          "text": "OFFICIAL LAUNCH — IST\n\nLaunching 4 January 2027\n\nCounting down to 12:00 AM IST on 4 January 2027, when our debut five-product collection officially opens.\n\n15\nDAYS\n00\nHOURS\n33\nMINU"
+        },
+        {
+          "id": "prebook",
+          "heading": "Reserve your interest ahead of launch.",
+          "text": "EARLY ACCESS & PRE-BOOKING\n\nReserve your interest ahead of launch.\n\nPre-booking and general enquiries run through one centrally configured official WhatsApp line. Product-specific "
+        },
+        {
+          "id": "contact",
+          "heading": "Get in touch with Zyptol Home.",
+          "text": "CONTACT\n\nGet in touch with Zyptol Home.\n\nOfficial contact details, customer support email, and business location will be published here ahead of our 4 January 2027 launch.\n\nEmail\n\n"
+        }
+      ],
+      "imageCount": 10,
+      "brokenImages": [
+        {
+          "src": "http://localhost:5173/src/assets/philosophy-botanical.jpg",
+          "alt": "Botanical eucalyptus and sage leaves in soft morning mist",
+          "loaded": false,
+          "naturalWidth": 0
+        },
+        {
+          "src": "http://localhost:5173/assets/zyptol-logo.webp.jpeg",
+          "alt": "ZYPTOL HOMES",
+          "loaded": false,
+          "naturalWidth": 1600
+        }
+      ],
+      "logoCandidates": [
+        {
+          "src": "http://localhost:5173/assets/zyptol-logo.webp.jpeg",
+          "alt": "ZYPTOL HOMES",
+          "loaded": true,
+          "naturalWidth": 1600
+        },
+        {
+          "src": "http://localhost:5173/assets/zyptol-logo.webp.jpeg",
+          "alt": "ZYPTOL HOMES",
+          "loaded": false,
+          "naturalWidth": 1600
+        }
+      ],
+      "productCardCandidates": 0,
+      "countdownCandidates": [],
+      "footerPresent": true,
+      "footerText": "CONSIDERED CARE FOR EVERYDAY LIVING\n\nThoughtfully crafted home-care essentials launching 4 January 2027.\n\nNAVIGATION\nAbout\nMission\nProducts\nValues\nLaunch\nContact\nPre-book\nCONNECT\n\nOfficial social channels will be announced prior to launch.\n\n© 2026 Zyptol Home. All rights reserved.\n\nLAUNCH — 4 JANUARY 2027",
+      "footerLinks": [
+        {
+          "text": "",
+          "href": "#top"
+        },
+        {
+          "text": "About",
+          "href": "#about"
+        },
+        {
+          "text": "Mission",
+          "href": "#mission"
+        },
+        {
+          "text": "Products",
+          "href": "#products"
+        },
+        {
+          "text": "Values",
+          "href": "#values"
+        },
+        {
+          "text": "Launch",
+          "href": "#launch"
+        },
+        {
+          "text": "Contact",
+          "href": "#contact"
+        },
+        {
+          "text": "Pre-book",
+          "href": "#prebook"
+        }
+      ],
+      "contactLinks": [],
+      "links": [
+        {
+          "text": "ZYPTOL HOMES home",
+          "href": "#top",
+          "visible": true
+        },
+        {
+          "text": "About",
+          "href": "#about",
+          "visible": false
+        },
+        {
+          "text": "Mission",
+          "href": "#mission",
+          "visible": false
+        },
+        {
+          "text": "Products",
+          "href": "#products",
+          "visible": false
+        },
+        {
+          "text": "Values",
+          "href": "#values",
+          "visible": false
+        },
+        {
+          "text": "Launch",
+          "href": "#launch",
+          "visible": false
+        },
+        {
+          "text": "Contact",
+          "href": "#contact",
+          "visible": false
+        },
+        {
+          "text": "Pre-book Now",
+          "href": "#prebook",
+          "visible": false
+        },
+        {
+          "text": "EXPLORE PRODUCTS",
+          "href": "#products",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK NOW",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "ZYPTOL HOMES home",
+          "href": "#top",
+          "visible": true
+        },
+        {
+          "text": "About",
+          "href": "#about",
+          "visible": true
+        },
+        {
+          "text": "Mission",
+          "href": "#mission",
+          "visible": true
+        },
+        {
+          "text": "Products",
+          "href": "#products",
+          "visible": true
+        },
+        {
+          "text": "Values",
+          "href": "#values",
+          "visible": true
+        },
+        {
+          "text": "Launch",
+          "href": "#launch",
+          "visible": true
+        },
+        {
+          "text": "Contact",
+          "href": "#contact",
+          "visible": true
+        },
+        {
+          "text": "Pre-book",
+          "href": "#prebook",
+          "visible": true
+        }
+      ],
+      "buttons": [
+        {
+          "text": "",
+          "ariaLabel": "Open menu",
+          "title": "",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK ON WHATSAPP (PENDING OFFICIAL NUMBER)",
+          "ariaLabel": "",
+          "title": "Set brand.whatsapp.number in src/data/brand.js to activate WhatsApp pre-booking",
+          "visible": true
+        },
+        {
+          "text": "GENERAL ENQUIRY (PENDING)",
+          "ariaLabel": "",
+          "title": "",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "name": "tablet-768",
+      "screenshot": "C:\\Users\\Asus\\OneDrive\\Desktop\\zeptol home\\qa-screenshots\\tablet-768.png",
+      "viewport": "768x1024",
+      "documentWidth": 768,
+      "windowWidth": 768,
+      "horizontalOverflow": false,
+      "bodyWidth": 768,
+      "sectionCount": 9,
+      "sections": [
+        {
+          "id": "top",
+          "heading": "Quiet care for the home you love to live in.",
+          "text": "LAUNCHING 4 JANUARY 2027\n\nQuiet care for the home you love to live in.\n\nZyptol Home brings a serene, eco-conscious perspective to everyday home care—thoughtful essentials designed "
+        },
+        {
+          "id": "about",
+          "heading": "Everyday rituals, restored to simplicity.",
+          "text": "ABOUT ZYPTOL HOME\n\nEveryday rituals, restored to simplicity.\n\nWe believe the objects you reach for every morning should never feel like visual noise. Zyptol Home was born from a de"
+        },
+        {
+          "id": "mission",
+          "heading": "Mission & Vision",
+          "text": "PURPOSE & DIRECTION\n\nMission & Vision\n01 / OUR MISSION\nThoughtful essentials for calmer daily upkeep.\n\nTo offer a focused, eco-conscious range of everyday home-care products design"
+        },
+        {
+          "id": "products",
+          "heading": "Debut Essentials",
+          "text": "THE FIVE-PRODUCT COLLECTION\n\nDebut Essentials\n\nProduct visuals shown below are illustrative mockups—not final packaging photographs. Official specifications will be shared at launc"
+        },
+        {
+          "id": "values",
+          "heading": "Designed to bring ease, warmth, and intention to daily upkeep.",
+          "text": "BRAND VALUES\n\nDesigned to bring ease, warmth, and intention to daily upkeep.\n01\nIntended-Use Focus\n\nA focused five-product debut covering the essential routines of everyday home ca"
+        },
+        {
+          "id": "philosophy",
+          "heading": "",
+          "text": "BRAND PHILOSOPHY\n\n“A well-cared-for home should feel grounded, quiet, and deeply restorative—never rushed or overwhelmed.”\n\nInspired by the calm textures of nature—sage foliage, wa"
+        },
+        {
+          "id": "launch",
+          "heading": "Launching 4 January 2027",
+          "text": "OFFICIAL LAUNCH — IST\n\nLaunching 4 January 2027\n\nCounting down to 12:00 AM IST on 4 January 2027, when our debut five-product collection officially opens.\n\n15\nDAYS\n00\nHOURS\n33\nMINU"
+        },
+        {
+          "id": "prebook",
+          "heading": "Reserve your interest ahead of launch.",
+          "text": "EARLY ACCESS & PRE-BOOKING\n\nReserve your interest ahead of launch.\n\nPre-booking and general enquiries run through one centrally configured official WhatsApp line. Product-specific "
+        },
+        {
+          "id": "contact",
+          "heading": "Get in touch with Zyptol Home.",
+          "text": "CONTACT\n\nGet in touch with Zyptol Home.\n\nOfficial contact details, customer support email, and business location will be published here ahead of our 4 January 2027 launch.\n\nEmail\n\n"
+        }
+      ],
+      "imageCount": 10,
+      "brokenImages": [
+        {
+          "src": "http://localhost:5173/src/assets/philosophy-botanical.jpg",
+          "alt": "Botanical eucalyptus and sage leaves in soft morning mist",
+          "loaded": false,
+          "naturalWidth": 0
+        },
+        {
+          "src": "http://localhost:5173/assets/zyptol-logo.webp.jpeg",
+          "alt": "ZYPTOL HOMES",
+          "loaded": false,
+          "naturalWidth": 1600
+        }
+      ],
+      "logoCandidates": [
+        {
+          "src": "http://localhost:5173/assets/zyptol-logo.webp.jpeg",
+          "alt": "ZYPTOL HOMES",
+          "loaded": true,
+          "naturalWidth": 1600
+        },
+        {
+          "src": "http://localhost:5173/assets/zyptol-logo.webp.jpeg",
+          "alt": "ZYPTOL HOMES",
+          "loaded": false,
+          "naturalWidth": 1600
+        }
+      ],
+      "productCardCandidates": 0,
+      "countdownCandidates": [],
+      "footerPresent": true,
+      "footerText": "CONSIDERED CARE FOR EVERYDAY LIVING\n\nThoughtfully crafted home-care essentials launching 4 January 2027.\n\nNAVIGATION\nAbout\nMission\nProducts\nValues\nLaunch\nContact\nPre-book\nCONNECT\n\nOfficial social channels will be announced prior to launch.\n\n© 2026 Zyptol Home. All rights reserved.\n\nLAUNCH — 4 JANUARY 2027",
+      "footerLinks": [
+        {
+          "text": "",
+          "href": "#top"
+        },
+        {
+          "text": "About",
+          "href": "#about"
+        },
+        {
+          "text": "Mission",
+          "href": "#mission"
+        },
+        {
+          "text": "Products",
+          "href": "#products"
+        },
+        {
+          "text": "Values",
+          "href": "#values"
+        },
+        {
+          "text": "Launch",
+          "href": "#launch"
+        },
+        {
+          "text": "Contact",
+          "href": "#contact"
+        },
+        {
+          "text": "Pre-book",
+          "href": "#prebook"
+        }
+      ],
+      "contactLinks": [],
+      "links": [
+        {
+          "text": "ZYPTOL HOMES home",
+          "href": "#top",
+          "visible": true
+        },
+        {
+          "text": "ABOUT",
+          "href": "#about",
+          "visible": true
+        },
+        {
+          "text": "MISSION",
+          "href": "#mission",
+          "visible": true
+        },
+        {
+          "text": "PRODUCTS",
+          "href": "#products",
+          "visible": true
+        },
+        {
+          "text": "VALUES",
+          "href": "#values",
+          "visible": true
+        },
+        {
+          "text": "LAUNCH",
+          "href": "#launch",
+          "visible": true
+        },
+        {
+          "text": "CONTACT",
+          "href": "#contact",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK NOW",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "EXPLORE PRODUCTS",
+          "href": "#products",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK NOW",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "ZYPTOL HOMES home",
+          "href": "#top",
+          "visible": true
+        },
+        {
+          "text": "About",
+          "href": "#about",
+          "visible": true
+        },
+        {
+          "text": "Mission",
+          "href": "#mission",
+          "visible": true
+        },
+        {
+          "text": "Products",
+          "href": "#products",
+          "visible": true
+        },
+        {
+          "text": "Values",
+          "href": "#values",
+          "visible": true
+        },
+        {
+          "text": "Launch",
+          "href": "#launch",
+          "visible": true
+        },
+        {
+          "text": "Contact",
+          "href": "#contact",
+          "visible": true
+        },
+        {
+          "text": "Pre-book",
+          "href": "#prebook",
+          "visible": true
+        }
+      ],
+      "buttons": [
+        {
+          "text": "",
+          "ariaLabel": "Open menu",
+          "title": "",
+          "visible": false
+        },
+        {
+          "text": "PRE-BOOK ON WHATSAPP (PENDING OFFICIAL NUMBER)",
+          "ariaLabel": "",
+          "title": "Set brand.whatsapp.number in src/data/brand.js to activate WhatsApp pre-booking",
+          "visible": true
+        },
+        {
+          "text": "GENERAL ENQUIRY (PENDING)",
+          "ariaLabel": "",
+          "title": "",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "name": "desktop-1366",
+      "screenshot": "C:\\Users\\Asus\\OneDrive\\Desktop\\zeptol home\\qa-screenshots\\desktop-1366.png",
+      "viewport": "1366x768",
+      "documentWidth": 1366,
+      "windowWidth": 1366,
+      "horizontalOverflow": false,
+      "bodyWidth": 1366,
+      "sectionCount": 9,
+      "sections": [
+        {
+          "id": "top",
+          "heading": "Quiet care for the home you love to live in.",
+          "text": "LAUNCHING 4 JANUARY 2027\n\nQuiet care for the home you love to live in.\n\nZyptol Home brings a serene, eco-conscious perspective to everyday home care—thoughtful essentials designed "
+        },
+        {
+          "id": "about",
+          "heading": "Everyday rituals, restored to simplicity.",
+          "text": "ABOUT ZYPTOL HOME\n\nEveryday rituals, restored to simplicity.\n\nWe believe the objects you reach for every morning should never feel like visual noise. Zyptol Home was born from a de"
+        },
+        {
+          "id": "mission",
+          "heading": "Mission & Vision",
+          "text": "PURPOSE & DIRECTION\n\nMission & Vision\n01 / OUR MISSION\nThoughtful essentials for calmer daily upkeep.\n\nTo offer a focused, eco-conscious range of everyday home-care products design"
+        },
+        {
+          "id": "products",
+          "heading": "Debut Essentials",
+          "text": "THE FIVE-PRODUCT COLLECTION\n\nDebut Essentials\n\nProduct visuals shown below are illustrative mockups—not final packaging photographs. Official specifications will be shared at launc"
+        },
+        {
+          "id": "values",
+          "heading": "Designed to bring ease, warmth, and intention to daily upkeep.",
+          "text": "BRAND VALUES\n\nDesigned to bring ease, warmth, and intention to daily upkeep.\n01\nIntended-Use Focus\n\nA focused five-product debut covering the essential routines of everyday home ca"
+        },
+        {
+          "id": "philosophy",
+          "heading": "",
+          "text": "BRAND PHILOSOPHY\n\n“A well-cared-for home should feel grounded, quiet, and deeply restorative—never rushed or overwhelmed.”\n\nInspired by the calm textures of nature—sage foliage, wa"
+        },
+        {
+          "id": "launch",
+          "heading": "Launching 4 January 2027",
+          "text": "OFFICIAL LAUNCH — IST\n\nLaunching 4 January 2027\n\nCounting down to 12:00 AM IST on 4 January 2027, when our debut five-product collection officially opens.\n\n15\nDAYS\n00\nHOURS\n33\nMINU"
+        },
+        {
+          "id": "prebook",
+          "heading": "Reserve your interest ahead of launch.",
+          "text": "EARLY ACCESS & PRE-BOOKING\n\nReserve your interest ahead of launch.\n\nPre-booking and general enquiries run through one centrally configured official WhatsApp line. Product-specific "
+        },
+        {
+          "id": "contact",
+          "heading": "Get in touch with Zyptol Home.",
+          "text": "CONTACT\n\nGet in touch with Zyptol Home.\n\nOfficial contact details, customer support email, and business location will be published here ahead of our 4 January 2027 launch.\n\nEmail\n\n"
+        }
+      ],
+      "imageCount": 10,
+      "brokenImages": [
+        {
+          "src": "http://localhost:5173/src/assets/philosophy-botanical.jpg",
+          "alt": "Botanical eucalyptus and sage leaves in soft morning mist",
+          "loaded": false,
+          "naturalWidth": 0
+        },
+        {
+          "src": "http://localhost:5173/assets/zyptol-logo.webp.jpeg",
+          "alt": "ZYPTOL HOMES",
+          "loaded": false,
+          "naturalWidth": 1600
+        }
+      ],
+      "logoCandidates": [
+        {
+          "src": "http://localhost:5173/assets/zyptol-logo.webp.jpeg",
+          "alt": "ZYPTOL HOMES",
+          "loaded": true,
+          "naturalWidth": 1600
+        },
+        {
+          "src": "http://localhost:5173/assets/zyptol-logo.webp.jpeg",
+          "alt": "ZYPTOL HOMES",
+          "loaded": false,
+          "naturalWidth": 1600
+        }
+      ],
+      "productCardCandidates": 0,
+      "countdownCandidates": [],
+      "footerPresent": true,
+      "footerText": "CONSIDERED CARE FOR EVERYDAY LIVING\n\nThoughtfully crafted home-care essentials launching 4 January 2027.\n\nNAVIGATION\nAbout\nMission\nProducts\nValues\nLaunch\nContact\nPre-book\nCONNECT\n\nOfficial social channels will be announced prior to launch.\n\n© 2026 Zyptol Home. All rights reserved.\n\nLAUNCH — 4 JANUARY 2027",
+      "footerLinks": [
+        {
+          "text": "",
+          "href": "#top"
+        },
+        {
+          "text": "About",
+          "href": "#about"
+        },
+        {
+          "text": "Mission",
+          "href": "#mission"
+        },
+        {
+          "text": "Products",
+          "href": "#products"
+        },
+        {
+          "text": "Values",
+          "href": "#values"
+        },
+        {
+          "text": "Launch",
+          "href": "#launch"
+        },
+        {
+          "text": "Contact",
+          "href": "#contact"
+        },
+        {
+          "text": "Pre-book",
+          "href": "#prebook"
+        }
+      ],
+      "contactLinks": [],
+      "links": [
+        {
+          "text": "ZYPTOL HOMES home",
+          "href": "#top",
+          "visible": true
+        },
+        {
+          "text": "ABOUT",
+          "href": "#about",
+          "visible": true
+        },
+        {
+          "text": "MISSION",
+          "href": "#mission",
+          "visible": true
+        },
+        {
+          "text": "PRODUCTS",
+          "href": "#products",
+          "visible": true
+        },
+        {
+          "text": "VALUES",
+          "href": "#values",
+          "visible": true
+        },
+        {
+          "text": "LAUNCH",
+          "href": "#launch",
+          "visible": true
+        },
+        {
+          "text": "CONTACT",
+          "href": "#contact",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK NOW",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "EXPLORE PRODUCTS",
+          "href": "#products",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK NOW",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "ZYPTOL HOMES home",
+          "href": "#top",
+          "visible": true
+        },
+        {
+          "text": "About",
+          "href": "#about",
+          "visible": true
+        },
+        {
+          "text": "Mission",
+          "href": "#mission",
+          "visible": true
+        },
+        {
+          "text": "Products",
+          "href": "#products",
+          "visible": true
+        },
+        {
+          "text": "Values",
+          "href": "#values",
+          "visible": true
+        },
+        {
+          "text": "Launch",
+          "href": "#launch",
+          "visible": true
+        },
+        {
+          "text": "Contact",
+          "href": "#contact",
+          "visible": true
+        },
+        {
+          "text": "Pre-book",
+          "href": "#prebook",
+          "visible": true
+        }
+      ],
+      "buttons": [
+        {
+          "text": "",
+          "ariaLabel": "Open menu",
+          "title": "",
+          "visible": false
+        },
+        {
+          "text": "PRE-BOOK ON WHATSAPP (PENDING OFFICIAL NUMBER)",
+          "ariaLabel": "",
+          "title": "Set brand.whatsapp.number in src/data/brand.js to activate WhatsApp pre-booking",
+          "visible": true
+        },
+        {
+          "text": "GENERAL ENQUIRY (PENDING)",
+          "ariaLabel": "",
+          "title": "",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "name": "desktop-1920",
+      "screenshot": "C:\\Users\\Asus\\OneDrive\\Desktop\\zeptol home\\qa-screenshots\\desktop-1920.png",
+      "viewport": "1920x1080",
+      "documentWidth": 1920,
+      "windowWidth": 1920,
+      "horizontalOverflow": false,
+      "bodyWidth": 1920,
+      "sectionCount": 9,
+      "sections": [
+        {
+          "id": "top",
+          "heading": "Quiet care for the home you love to live in.",
+          "text": "LAUNCHING 4 JANUARY 2027\n\nQuiet care for the home you love to live in.\n\nZyptol Home brings a serene, eco-conscious perspective to everyday home care—thoughtful essentials designed "
+        },
+        {
+          "id": "about",
+          "heading": "Everyday rituals, restored to simplicity.",
+          "text": "ABOUT ZYPTOL HOME\n\nEveryday rituals, restored to simplicity.\n\nWe believe the objects you reach for every morning should never feel like visual noise. Zyptol Home was born from a de"
+        },
+        {
+          "id": "mission",
+          "heading": "Mission & Vision",
+          "text": "PURPOSE & DIRECTION\n\nMission & Vision\n01 / OUR MISSION\nThoughtful essentials for calmer daily upkeep.\n\nTo offer a focused, eco-conscious range of everyday home-care products design"
+        },
+        {
+          "id": "products",
+          "heading": "Debut Essentials",
+          "text": "THE FIVE-PRODUCT COLLECTION\n\nDebut Essentials\n\nProduct visuals shown below are illustrative mockups—not final packaging photographs. Official specifications will be shared at launc"
+        },
+        {
+          "id": "values",
+          "heading": "Designed to bring ease, warmth, and intention to daily upkeep.",
+          "text": "BRAND VALUES\n\nDesigned to bring ease, warmth, and intention to daily upkeep.\n01\nIntended-Use Focus\n\nA focused five-product debut covering the essential routines of everyday home ca"
+        },
+        {
+          "id": "philosophy",
+          "heading": "",
+          "text": "BRAND PHILOSOPHY\n\n“A well-cared-for home should feel grounded, quiet, and deeply restorative—never rushed or overwhelmed.”\n\nInspired by the calm textures of nature—sage foliage, wa"
+        },
+        {
+          "id": "launch",
+          "heading": "Launching 4 January 2027",
+          "text": "OFFICIAL LAUNCH — IST\n\nLaunching 4 January 2027\n\nCounting down to 12:00 AM IST on 4 January 2027, when our debut five-product collection officially opens.\n\n15\nDAYS\n00\nHOURS\n33\nMINU"
+        },
+        {
+          "id": "prebook",
+          "heading": "Reserve your interest ahead of launch.",
+          "text": "EARLY ACCESS & PRE-BOOKING\n\nReserve your interest ahead of launch.\n\nPre-booking and general enquiries run through one centrally configured official WhatsApp line. Product-specific "
+        },
+        {
+          "id": "contact",
+          "heading": "Get in touch with Zyptol Home.",
+          "text": "CONTACT\n\nGet in touch with Zyptol Home.\n\nOfficial contact details, customer support email, and business location will be published here ahead of our 4 January 2027 launch.\n\nEmail\n\n"
+        }
+      ],
+      "imageCount": 10,
+      "brokenImages": [
+        {
+          "src": "http://localhost:5173/src/assets/philosophy-botanical.jpg",
+          "alt": "Botanical eucalyptus and sage leaves in soft morning mist",
+          "loaded": false,
+          "naturalWidth": 0
+        },
+        {
+          "src": "http://localhost:5173/assets/zyptol-logo.webp.jpeg",
+          "alt": "ZYPTOL HOMES",
+          "loaded": false,
+          "naturalWidth": 1600
+        }
+      ],
+      "logoCandidates": [
+        {
+          "src": "http://localhost:5173/assets/zyptol-logo.webp.jpeg",
+          "alt": "ZYPTOL HOMES",
+          "loaded": true,
+          "naturalWidth": 1600
+        },
+        {
+          "src": "http://localhost:5173/assets/zyptol-logo.webp.jpeg",
+          "alt": "ZYPTOL HOMES",
+          "loaded": false,
+          "naturalWidth": 1600
+        }
+      ],
+      "productCardCandidates": 0,
+      "countdownCandidates": [],
+      "footerPresent": true,
+      "footerText": "CONSIDERED CARE FOR EVERYDAY LIVING\n\nThoughtfully crafted home-care essentials launching 4 January 2027.\n\nNAVIGATION\nAbout\nMission\nProducts\nValues\nLaunch\nContact\nPre-book\nCONNECT\n\nOfficial social channels will be announced prior to launch.\n\n© 2026 Zyptol Home. All rights reserved.\n\nLAUNCH — 4 JANUARY 2027",
+      "footerLinks": [
+        {
+          "text": "",
+          "href": "#top"
+        },
+        {
+          "text": "About",
+          "href": "#about"
+        },
+        {
+          "text": "Mission",
+          "href": "#mission"
+        },
+        {
+          "text": "Products",
+          "href": "#products"
+        },
+        {
+          "text": "Values",
+          "href": "#values"
+        },
+        {
+          "text": "Launch",
+          "href": "#launch"
+        },
+        {
+          "text": "Contact",
+          "href": "#contact"
+        },
+        {
+          "text": "Pre-book",
+          "href": "#prebook"
+        }
+      ],
+      "contactLinks": [],
+      "links": [
+        {
+          "text": "ZYPTOL HOMES home",
+          "href": "#top",
+          "visible": true
+        },
+        {
+          "text": "ABOUT",
+          "href": "#about",
+          "visible": true
+        },
+        {
+          "text": "MISSION",
+          "href": "#mission",
+          "visible": true
+        },
+        {
+          "text": "PRODUCTS",
+          "href": "#products",
+          "visible": true
+        },
+        {
+          "text": "VALUES",
+          "href": "#values",
+          "visible": true
+        },
+        {
+          "text": "LAUNCH",
+          "href": "#launch",
+          "visible": true
+        },
+        {
+          "text": "CONTACT",
+          "href": "#contact",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK NOW",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "EXPLORE PRODUCTS",
+          "href": "#products",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK NOW",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "PRE-BOOK INTEREST",
+          "href": "#prebook",
+          "visible": true
+        },
+        {
+          "text": "ZYPTOL HOMES home",
+          "href": "#top",
+          "visible": true
+        },
+        {
+          "text": "About",
+          "href": "#about",
+          "visible": true
+        },
+        {
+          "text": "Mission",
+          "href": "#mission",
+          "visible": true
+        },
+        {
+          "text": "Products",
+          "href": "#products",
+          "visible": true
+        },
+        {
+          "text": "Values",
+          "href": "#values",
+          "visible": true
+        },
+        {
+          "text": "Launch",
+          "href": "#launch",
+          "visible": true
+        },
+        {
+          "text": "Contact",
+          "href": "#contact",
+          "visible": true
+        },
+        {
+          "text": "Pre-book",
+          "href": "#prebook",
+          "visible": true
+        }
+      ],
+      "buttons": [
+        {
+          "text": "",
+          "ariaLabel": "Open menu",
+          "title": "",
+          "visible": false
+        },
+        {
+          "text": "PRE-BOOK ON WHATSAPP (PENDING OFFICIAL NUMBER)",
+          "ariaLabel": "",
+          "title": "Set brand.whatsapp.number in src/data/brand.js to activate WhatsApp pre-booking",
+          "visible": true
+        },
+        {
+          "text": "GENERAL ENQUIRY (PENDING)",
+          "ariaLabel": "",
+          "title": "",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "badResponses": [],
+  "initialStatus": 200,
+  "title": "Zyptol Home — Calm, Considered Home Care"
+}
