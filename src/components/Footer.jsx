@@ -1,14 +1,16 @@
-import { brand, navLinks } from '../data/brand';
+import { ArrowUp, MessageCircle } from 'lucide-react';
+import { brand, buildWhatsAppUrl } from '../data/brand';
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const waUrl = buildWhatsAppUrl(brand.whatsapp.generalMessage);
 
   return (
-    <footer className="bg-forest text-cream">
-      <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
-        <div className="grid grid-cols-1 gap-12 border-b border-cream/15 pb-14 md:grid-cols-12">
-          {/* Brand Column */}
-          <div className="md:col-span-5">
+    <footer className="bg-forest-dark text-cream">
+      <div className="mx-auto max-w-7xl px-5 pb-12 pt-20 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 gap-12 border-b border-cream/15 pb-16 sm:grid-cols-2 lg:grid-cols-12">
+          {/* Column 1: Brand */}
+          <div className="lg:col-span-4">
             <a
               href="#top"
               className="inline-flex items-center transition-opacity hover:opacity-90"
@@ -22,80 +24,115 @@ export default function Footer() {
                 decoding="async"
               />
             </a>
-            <p className="mt-4 text-[10px] font-medium uppercase tracking-[0.24em] text-sage-light/80">
-              {brand.tagline}
+            <p className="mt-5 font-serif text-2xl font-normal italic text-cream/90">
+              A Better Kind of Clean.
             </p>
-            <p className="mt-3 max-w-sm text-sm font-light leading-relaxed text-cream/70">
-              Thoughtfully crafted home-care essentials launching {brand.launchDateLabel}.
+            <p className="mt-3 max-w-xs text-xs font-light uppercase tracking-[0.18em] text-sage-light/75">
+              Launching {brand.launchDateLabel}
             </p>
           </div>
 
-          {/* Navigation Column */}
-          <div className="md:col-span-3 md:col-start-7">
-            <h3 className="text-[11px] font-medium uppercase tracking-[0.22em] text-sage-light">
-              Navigation
+          {/* Column 2: Explore */}
+          <div className="lg:col-span-3">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-sage-light">
+              Explore
             </h3>
             <ul className="mt-5 space-y-3">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="text-sm font-light text-cream/75 transition-colors hover:text-cream"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
               <li>
                 <a
-                  href="#prebook"
+                  href="#products"
                   className="text-sm font-light text-cream/75 transition-colors hover:text-cream"
                 >
-                  Pre-book
+                  Shop
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#rooms"
+                  className="text-sm font-light text-cream/75 transition-colors hover:text-cream"
+                >
+                  Shop by Room
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#concerns"
+                  className="text-sm font-light text-cream/75 transition-colors hover:text-cream"
+                >
+                  Shop by Concern
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Social Column */}
-          <div className="md:col-span-3">
-            <h3 className="text-[11px] font-medium uppercase tracking-[0.22em] text-sage-light">
+          {/* Column 3: Business */}
+          <div className="lg:col-span-3">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-sage-light">
+              Business
+            </h3>
+            <ul className="mt-5 space-y-3">
+              <li>
+                <a
+                  href="#b2b"
+                  className="text-sm font-light text-cream/75 transition-colors hover:text-cream"
+                >
+                  B2B Enquiry
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#partnerships"
+                  className="text-sm font-light text-cream/75 transition-colors hover:text-cream"
+                >
+                  Bottle Label Advertising
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 4: Connect */}
+          <div className="lg:col-span-2">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-sage-light">
               Connect
             </h3>
-            {brand.socials.some((item) => !item.placeholder && item.href && item.href !== '#') ? (
-              <ul className="mt-5 space-y-3">
-                {brand.socials
-                  .filter((item) => !item.placeholder && item.href && item.href !== '#')
-                  .map((item) => (
-                    <li key={item.label}>
-                      <a
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm font-light text-cream/75 transition-colors hover:text-cream"
-                        aria-label={item.label}
-                      >
-                        {item.label}
-                      </a>
-                    </li>
-                  ))}
-              </ul>
-            ) : (
-              <p className="mt-5 text-sm font-light leading-relaxed text-cream/65">
-                Official social channels will be announced prior to launch.
-              </p>
-            )}
+            <ul className="mt-5 space-y-3">
+              {waUrl && (
+                <li>
+                  <a
+                    href={waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-light text-cream/75 transition-colors hover:text-cream"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5 text-sage-light" aria-hidden="true" />
+                    WhatsApp Enquiry
+                  </a>
+                </li>
+              )}
+              <li>
+                <a
+                  href="#contact"
+                  className="text-sm font-light text-cream/75 transition-colors hover:text-cream"
+                >
+                  General Contact
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
-        {/* Bottom Legal Bar */}
+        {/* Bottom Legal & Back to Top Bar */}
         <div className="mt-8 flex flex-col items-start justify-between gap-4 text-xs font-light text-cream/55 sm:flex-row sm:items-center">
           <p>
             © {year} {brand.name}. All rights reserved.
           </p>
-          <p className="uppercase tracking-[0.16em]">
-            Launch — {brand.launchDateLabel}
-          </p>
+          <a
+            href="#top"
+            className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-cream/75 transition-colors hover:text-cream"
+          >
+            Back to Top
+            <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </footer>

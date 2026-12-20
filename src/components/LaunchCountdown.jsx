@@ -39,21 +39,24 @@ export default function LaunchCountdown() {
   ];
 
   return (
-    <section id="launch" className="bg-forest py-24 text-cream md:py-32">
-      <div className="mx-auto max-w-5xl px-6 text-center lg:px-10">
-        <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-cream/20 bg-cream/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.22em] text-sage-light">
+    <section
+      id="launch"
+      className="bg-forest py-24 text-cream md:py-32"
+    >
+      <div className="mx-auto max-w-6xl px-5 text-center sm:px-6 lg:px-10">
+        <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-sage-light/30 bg-cream/5 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-sage-light">
           <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-          Official Launch — IST
+          Launching {brand.launchDateLabel}
         </p>
 
-        <h2 className="font-serif text-4xl font-normal text-cream sm:text-5xl">
-          {timeLeft.isLive ? "We're Live!" : `Launching ${brand.launchDateLabel}`}
+        <h2 className="font-serif text-4xl font-normal leading-[1.06] tracking-[-0.015em] text-cream sm:text-5xl lg:text-6xl">
+          {timeLeft.isLive ? "We're Live!" : 'Something Better Is Coming Home.'}
         </h2>
 
-        <p className="mx-auto mt-5 max-w-lg text-sm font-light leading-relaxed text-cream/80 sm:text-base">
+        <p className="mx-auto mt-5 max-w-xl text-base font-light leading-relaxed text-cream/80 sm:text-lg">
           {timeLeft.isLive
             ? 'Zyptol Home has officially launched. Explore our five debut home-care essentials.'
-            : 'Counting down to 12:00 AM IST on 4 January 2027, when our debut five-product collection officially opens.'}
+            : 'A fresh approach to everyday cleaning is almost here.'}
         </p>
 
         {!timeLeft.isLive && (
@@ -65,12 +68,12 @@ export default function LaunchCountdown() {
             {slots.map((slot) => (
               <div
                 key={slot.label}
-                className="flex flex-col items-center rounded-sm border border-cream/15 bg-forest-light/45 px-4 py-8 sm:py-10"
+                className="flex flex-col items-center justify-center rounded-3xl border border-cream/15 bg-forest-dark/60 px-4 py-8 transition-colors duration-300 hover:border-sage-light/40 sm:py-10"
               >
-                <span className="font-serif text-5xl font-normal tabular-nums tracking-tight text-cream sm:text-6xl">
+                <span className="font-serif text-5xl font-medium tabular-nums leading-none tracking-tight text-cream transition-all duration-300 sm:text-6xl lg:text-7xl">
                   {slot.value}
                 </span>
-                <span className="mt-2.5 text-[11px] uppercase tracking-[0.22em] text-sage-light">
+                <span className="mt-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-sage-light sm:text-[11px]">
                   {slot.label}
                 </span>
               </div>

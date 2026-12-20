@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ArrowDownRight, MessageCircle } from 'lucide-react';
 import {
   brand,
   buildProductPrebookMessage,
@@ -48,7 +49,9 @@ export default function Hero() {
   }, [paused, activeIndex]);
 
   const activeProduct = products[activeIndex] || products[0];
-  const waUrl = buildWhatsAppUrl(buildProductPrebookMessage(activeProduct.name));
+  const waUrl = buildWhatsAppUrl(
+    buildProductPrebookMessage(activeProduct.name, activeProduct.sizes?.[0])
+  );
 
   const handleTouchStart = (e) => setTouchStartX(e.touches[0].clientX);
   const handleTouchEnd = (e) => {
@@ -73,48 +76,61 @@ export default function Hero() {
     <>
       <section
         id="top"
-        className="relative overflow-hidden bg-cream pb-24 pt-28 md:pb-32 md:pt-36"
+        className="relative overflow-hidden bg-cream pb-16 pt-10 sm:pt-14 md:pb-24 md:pt-16 lg:pt-20"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 82% 24%, rgba(168,185,154,0.22), transparent 44%), radial-gradient(circle at 12% 88%, rgba(184,101,59,0.08), transparent 40%)',
+        }}
       >
-        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-10">
-          {/* Minimal Left Column */}
-          <div className="animate-fade-up flex flex-col items-start gap-7 text-left lg:col-span-6 lg:pr-6">
-            {/* 1. Small Badge */}
-            <p className="inline-flex items-center gap-2.5 rounded-full border border-forest/15 bg-cream-light px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-forest/80">
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-10">
+          {/* Left Editorial Column */}
+          <div className="motion-safe:animate-fade-up flex flex-col items-start text-left lg:col-span-6 lg:pr-6">
+            {/* Launch Pill */}
+            <p className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-forest/15 bg-cream-light px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-forest">
+              <span
+                className="h-2 w-2 rounded-full transition-colors duration-500"
+                style={{ backgroundColor: activeProduct.accentColor || '#173D2B' }}
+                aria-hidden="true"
+              />
               Launching {brand.launchDateLabel}
             </p>
 
-            {/* 2. Existing Serif Headline */}
-            <h1 className="font-serif text-4xl font-normal leading-[1.08] tracking-[-0.015em] text-forest sm:text-6xl lg:text-[4.5rem]">
-              A gentler way to care for the <em className="italic text-earth-dark">home you love.</em>
+            {/* Bold Primary Headline */}
+            <h1 className="font-serif text-5xl font-medium leading-[1.02] tracking-[-0.02em] text-forest sm:text-6xl lg:text-[4.85rem] xl:text-[5.25rem]">
+              A Better Kind of{' '}
+              <em className="italic text-[#B8653B]">Clean.</em>
             </h1>
 
-            {/* 3. Short Paragraph */}
-            <p className="max-w-md text-base font-light leading-relaxed text-forest/80">
-              Five natural home-cleaning essentials, made to fit simply into your daily routine.
+            {/* Supporting Text */}
+            <p className="mt-6 max-w-lg text-base font-light leading-relaxed text-forest/80 sm:text-lg">
+              Thoughtfully designed cleaning essentials for every corner of your home.
             </p>
 
-            {/* 4. Two Buttons */}
-            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
+            {/* Primary & Secondary CTAs */}
+            <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
+              <a
+                href="#products"
+                className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-forest px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-cream shadow-[0_14px_30px_-14px_rgba(23,61,43,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-forest-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 sm:w-auto"
+              >
+                Explore Our Range
+                <ArrowDownRight className="h-4 w-4 text-sage-light" aria-hidden="true" />
+              </a>
+
               {waUrl && (
                 <a
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#B8653B] px-8 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#A1552F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8653B] focus-visible:ring-offset-2 sm:w-auto"
+                  className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full border border-forest/30 bg-cream-light px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-forest transition-all duration-300 hover:-translate-y-0.5 hover:border-forest hover:bg-cream-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 sm:w-auto"
                 >
+                  <MessageCircle className="h-4 w-4 text-[#B8653B]" aria-hidden="true" />
                   Pre-book on WhatsApp
                 </a>
               )}
-              <a
-                href="#products"
-                className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-forest/35 bg-transparent px-7 py-3 text-xs font-medium uppercase tracking-[0.16em] text-forest transition-colors hover:border-forest hover:bg-forest/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 sm:w-auto"
-              >
-                Explore the collection
-              </a>
             </div>
 
-            {/* 5. Slim Inline Countdown (no boxes, thin dividers) */}
-            <div className="w-full max-w-md border-t border-forest/15 pt-7">
+            {/* Slim Inline Launch Countdown */}
+            <div className="mt-10 w-full max-w-md border-t border-forest/15 pt-6">
               {timeLeft.isLive ? (
                 <p
                   role="timer"
@@ -134,10 +150,10 @@ export default function Hero() {
                       key={slot.label}
                       className={`flex flex-col ${i === 0 ? 'pr-3 sm:pr-5' : 'px-3 sm:px-5'}`}
                     >
-                      <span className="font-serif text-2xl font-normal tabular-nums leading-none text-forest sm:text-3xl">
+                      <span className="font-serif text-2xl font-medium tabular-nums leading-none text-forest sm:text-3xl">
                         {slot.value}
                       </span>
-                      <span className="mt-1.5 text-[9px] font-medium uppercase tracking-[0.16em] text-forest/60 sm:text-[10px]">
+                      <span className="mt-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-forest/60 sm:text-[10px]">
                         {slot.label}
                       </span>
                     </div>
@@ -147,24 +163,37 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Auto-Rotating 5-Product Cross-Fade Showcase */}
+          {/* Right Column: Art-Directed Product Stage */}
           <div
-            className="animate-fade-up-delay relative lg:col-span-6"
+            className="motion-safe:animate-fade-up-delay relative lg:col-span-6"
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
             onFocus={() => setPaused(true)}
             onBlur={() => setPaused(false)}
           >
             <div
-              className="relative overflow-hidden rounded-2xl border border-forest/10 p-3.5 shadow-[0_30px_70px_-24px_rgba(23,61,43,0.22)] sm:p-5"
+              className="group relative overflow-hidden rounded-[2rem] border border-forest/10 p-4 shadow-[0_32px_80px_-28px_rgba(15,42,29,0.28)] transition-colors duration-700 sm:p-6"
               style={{
-                background:
-                  'radial-gradient(circle at 22% 18%, rgba(168,185,154,0.34), transparent 52%), radial-gradient(circle at 82% 84%, rgba(154,121,88,0.16), transparent 50%), linear-gradient(145deg, #FBF9F4 0%, #F2EDE2 58%, #E9EEE5 100%)',
+                background: `radial-gradient(circle at 20% 15%, ${activeProduct.accentLight || '#E8EDE3'}, transparent 58%), linear-gradient(155deg, #FBF9F4 0%, #EFE9DC 100%)`,
               }}
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
             >
-              <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-cream-light shadow-[0_18px_42px_-16px_rgba(23,61,43,0.24)]">
+              {/* Subtle top bar inside stage */}
+              <div className="mb-4 flex items-center justify-between gap-3 px-1">
+                <span
+                  className="rounded-full px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white transition-colors duration-500"
+                  style={{ backgroundColor: activeProduct.accentColor || '#173D2B' }}
+                >
+                  {activeProduct.tag || activeProduct.category}
+                </span>
+                <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-forest/60">
+                  {activeProduct.code} / 0{products.length}
+                </span>
+              </div>
+
+              {/* Product Image Frame */}
+              <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-cream-light p-4 shadow-[0_18px_42px_-18px_rgba(15,42,29,0.22)] sm:p-6">
                 {products.map((product, idx) => {
                   const isActive = idx === activeIndex;
                   const src =
@@ -178,49 +207,62 @@ export default function Hero() {
                       alt={product.imageAlt}
                       width={1024}
                       height={1024}
-                      loading="eager"
+                      loading={isActive ? 'eager' : 'lazy'}
+                      fetchPriority={isActive ? 'high' : 'low'}
                       decoding="async"
                       aria-hidden={!isActive}
-                      className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-[600ms] ease-in-out ${
-                        isActive ? 'opacity-100' : 'opacity-0'
+                      className={`absolute inset-0 h-full w-full object-contain object-center p-4 transition-all duration-700 ease-out motion-safe:group-hover:scale-[1.03] sm:p-6 ${
+                        isActive ? 'opacity-100' : 'pointer-events-none opacity-0'
                       }`}
                     />
                   );
                 })}
               </div>
 
-              {/* 5 Dots */}
-              <div
-                className="mt-4 flex items-center justify-center gap-2"
-                role="tablist"
-                aria-label="Choose hero product preview"
-              >
-                {products.map((product, idx) => {
-                  const isActive = idx === activeIndex;
-                  return (
-                    <button
-                      key={product.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      aria-label={`Show ${product.name}`}
-                      onClick={() => setActiveIndex(idx)}
-                      className={`h-2.5 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-earth ${
-                        isActive ? 'w-7 bg-forest' : 'w-2.5 bg-forest/25 hover:bg-forest/50'
-                      }`}
-                    />
-                  );
-                })}
+              {/* Active Product Caption & Switcher Dots */}
+              <div className="mt-5 flex flex-col items-start justify-between gap-4 px-1 sm:flex-row sm:items-center">
+                <div>
+                  <p className="font-serif text-xl font-medium text-forest">
+                    {activeProduct.name}
+                  </p>
+                  <p className="text-xs font-light text-forest/65">
+                    {activeProduct.hook}
+                  </p>
+                </div>
+
+                <div
+                  className="flex items-center gap-2"
+                  role="tablist"
+                  aria-label="Choose hero product preview"
+                >
+                  {products.map((product, idx) => {
+                    const isActive = idx === activeIndex;
+                    return (
+                      <button
+                        key={product.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        aria-label={`Show ${product.name}`}
+                        onClick={() => setActiveIndex(idx)}
+                        style={
+                          isActive
+                            ? { backgroundColor: product.accentColor || '#173D2B' }
+                            : undefined
+                        }
+                        className={`h-2.5 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-earth ${
+                          isActive ? 'w-7' : 'w-2.5 bg-forest/25 hover:bg-forest/50'
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
               </div>
             </div>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-forest/75">
-                {activeProduct.name.toUpperCase()} — ZYPTOL HOME
-              </p>
-              <p className="text-[10px] uppercase tracking-[0.14em] text-forest/50">
-                Illustrative mockup
-              </p>
-            </div>
+
+            <p className="mt-3 text-right text-[10px] uppercase tracking-[0.16em] text-forest/50">
+              Illustrative mockup · Price at launch
+            </p>
           </div>
         </div>
       </section>
@@ -232,8 +274,9 @@ export default function Hero() {
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-[46px] w-full items-center justify-center rounded-full bg-[#B8653B] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-white"
+            className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-cream"
           >
+            <MessageCircle className="h-4 w-4 text-sage-light" aria-hidden="true" />
             Pre-book on WhatsApp
           </a>
         </div>

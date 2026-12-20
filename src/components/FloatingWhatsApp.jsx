@@ -12,7 +12,7 @@ export default function FloatingWhatsApp() {
       rel="noopener noreferrer"
       aria-label={`Chat with ${brand.name} on WhatsApp (${brand.whatsapp.displayNumber})`}
       title={`WhatsApp ${brand.name} — ${brand.whatsapp.displayNumber}`}
-      className="fixed bottom-6 right-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full border border-cream/20 bg-forest text-cream shadow-[0_12px_32px_-8px_rgba(23,61,43,0.55)] transition-all duration-300 hover:-translate-y-1 hover:bg-forest-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-earth focus-visible:ring-offset-2 md:inline-flex"
+      className="fixed bottom-20 right-4 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-cream/25 bg-[#173D2B] text-cream shadow-[0_14px_34px_-10px_rgba(15,42,29,0.65)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#23523B] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-earth focus-visible:ring-offset-2 md:bottom-6 md:right-6 md:h-14 md:w-14"
     >
       <MessageCircle className="h-6 w-6" aria-hidden="true" />
     </a>

@@ -26,6 +26,10 @@ export const brand = {
       'Hello Zyptol Home! I would like to know more about your products and upcoming launch.',
     generalMessage:
       'Hello Zyptol Home! I would like to know more about your products and upcoming launch.',
+    b2bMessage:
+      'Hello Zyptol Home! I would like to enquire about bulk / B2B orders (hospitality, office, or distribution). Please share how we can connect.',
+    advertisingMessage:
+      'Hello Zyptol Home! I am interested in learning more about bottle-label advertising and brand partnership opportunities. Please share details.',
   },
   // Official contact details — leave blank until confirmed by Zyptol Home.
   contact: {
@@ -41,8 +45,9 @@ export const brand = {
   ],
 };
 
-export function buildProductPrebookMessage(productName) {
-  return `Hello Zyptol Home! I am interested in pre-booking your ${productName}. Please share more details about the product and availability.`;
+export function buildProductPrebookMessage(productName, size) {
+  const sizePart = size ? ` (${size})` : '';
+  return `Hello Zyptol Home! I am interested in pre-booking your ${productName}${sizePart}. Please share more details about the product and availability.`;
 }
 
 export function buildWhatsAppUrl(message) {
@@ -55,13 +60,135 @@ export function buildWhatsAppUrl(message) {
 }
 
 export const navLinks = [
+  { label: 'Shop', href: '#products' },
+  { label: 'Rooms', href: '#rooms' },
+  { label: 'Concerns', href: '#concerns' },
+  { label: 'B2B', href: '#b2b' },
   { label: 'About', href: '#about' },
-  { label: 'Mission', href: '#mission' },
-  { label: 'Products', href: '#products' },
-  { label: 'Values', href: '#values' },
   { label: 'Launch', href: '#launch' },
-  { label: 'Contact', href: '#contact' },
 ];
+
+// Bold D2C visual extras keyed by official product ID.
+// Prices are intentionally null until officially confirmed ("Price at launch").
+export const productExtras = {
+  'natural-floor-cleaner': {
+    accentColor: '#1E6B45',
+    accentLight: '#E3F0E8',
+    textColor: '#FFFFFF',
+    hook: 'Fresh floors, zero harshness.',
+    tag: 'Everyday Essential',
+    sizes: ['500 ml', '1 L'],
+    price: null,
+  },
+  'natural-toilet-cleaner': {
+    accentColor: '#2563A6',
+    accentLight: '#E4EEF8',
+    textColor: '#FFFFFF',
+    hook: 'Confident bathroom care, daily.',
+    tag: 'Bathroom Care',
+    sizes: ['500 ml', '1 L'],
+    price: null,
+  },
+  'natural-dishwash-liquid': {
+    accentColor: '#D97706',
+    accentLight: '#FDF1DC',
+    textColor: '#FFFFFF',
+    hook: 'Built for daily kitchen grease.',
+    tag: 'Kitchen Staple',
+    sizes: ['500 ml', '1 L'],
+    price: null,
+  },
+  'natural-glass-cleaner': {
+    accentColor: '#0E7490',
+    accentLight: '#DFF2F6',
+    textColor: '#FFFFFF',
+    hook: 'Clear mirrors and spotless panes.',
+    tag: 'Streak-Free Finish',
+    sizes: ['500 ml'],
+    price: null,
+  },
+  'natural-hand-wash': {
+    accentColor: '#B8653B',
+    accentLight: '#F7E9E2',
+    textColor: '#FFFFFF',
+    hook: 'Gentle daily care at every sink.',
+    tag: 'Daily Hygiene',
+    sizes: ['250 ml', '500 ml'],
+    price: null,
+  },
+};
+
+// Room and concern grouping configuration for filtering.
+export const shopGroups = {
+  rooms: [
+    {
+      id: 'kitchen',
+      label: 'Kitchen',
+      description: 'Everyday dishwashing and kitchen hygiene essentials.',
+      productIds: ['natural-dishwash-liquid', 'natural-hand-wash'],
+      accent: '#D97706',
+    },
+    {
+      id: 'bathroom',
+      label: 'Bathroom',
+      description: 'Daily toilet, mirror, and sink care routines.',
+      productIds: ['natural-toilet-cleaner', 'natural-glass-cleaner', 'natural-hand-wash'],
+      accent: '#2563A6',
+    },
+    {
+      id: 'living-space',
+      label: 'Living Space',
+      description: 'Clean floors and clear glass across shared rooms.',
+      productIds: ['natural-floor-cleaner', 'natural-glass-cleaner'],
+      accent: '#1E6B45',
+    },
+  ],
+  concerns: [
+    {
+      id: 'grease',
+      label: 'Grease',
+      description: 'For daily dishes, cookware, and kitchen utensils.',
+      productIds: ['natural-dishwash-liquid'],
+      accent: '#D97706',
+    },
+    {
+      id: 'floors',
+      label: 'Floors',
+      description: 'For everyday mopping and regular home upkeep.',
+      productIds: ['natural-floor-cleaner'],
+      accent: '#1E6B45',
+    },
+    {
+      id: 'hands',
+      label: 'Hands',
+      description: 'For regular daily hand cleansing at every sink.',
+      productIds: ['natural-hand-wash'],
+      accent: '#B8653B',
+    },
+    {
+      id: 'toilet-stains',
+      label: 'Toilet Stains',
+      description: 'For routine toilet bowl cleaning and hygiene.',
+      productIds: ['natural-toilet-cleaner'],
+      accent: '#2563A6',
+    },
+    {
+      id: 'glass-streaks',
+      label: 'Glass & Streaks',
+      description: 'For mirrors, windows, and smooth glass surfaces.',
+      productIds: ['natural-glass-cleaner'],
+      accent: '#0E7490',
+    },
+  ],
+};
+
+// Kept strictly as configuration until discount terms are officially approved.
+// Do NOT advertise unapproved discounts on the storefront.
+export const comboRules = {
+  enabled: false,
+  bundles: [],
+  note: 'Combo packs and discount terms are pending official approval.',
+};
 
 // Exactly the five official debut products.
 // Descriptions are strictly based on intended use—no invented prices, ingredients, pack sizes, or certifications.
@@ -76,6 +203,7 @@ export const products = [
       'Designed for everyday floor cleaning and regular home upkeep. An easy addition to your daily cleaning routine, helping keep your floors clean and your living spaces fresh.',
     image: productFloorImg,
     imageAlt: 'Illustrative mockup of Zyptol Home Natural Floor Cleaner in a wide amber-brown bottle with grip handle',
+    ...productExtras['natural-floor-cleaner'],
   },
   {
     id: 'natural-toilet-cleaner',
@@ -86,6 +214,7 @@ export const products = [
       'Intended for routine toilet bowl cleaning and ongoing bathroom hygiene maintenance.',
     image: productToiletImg,
     imageAlt: 'Illustrative mockup of Zyptol Home Natural Toilet Cleaner in an angled-neck amber-brown bottle',
+    ...productExtras['natural-toilet-cleaner'],
   },
   {
     id: 'natural-dishwash-liquid',
@@ -96,6 +225,7 @@ export const products = [
       'Intended for everyday washing of dishes, cookware, and kitchen utensils.',
     image: productDishImg,
     imageAlt: 'Illustrative mockup of Zyptol Home Natural Dishwash Liquid in a tall amber-brown bottle with flip-top cap',
+    ...productExtras['natural-dishwash-liquid'],
   },
   {
     id: 'natural-glass-cleaner',
@@ -106,6 +236,7 @@ export const products = [
       'Intended for cleaning mirrors, windows, and smooth glass surfaces around the home.',
     image: productSurfaceImg,
     imageAlt: 'Illustrative mockup of Zyptol Home Natural Glass Cleaner in an amber-brown trigger spray bottle',
+    ...productExtras['natural-glass-cleaner'],
   },
   {
     id: 'natural-hand-wash',
@@ -116,6 +247,7 @@ export const products = [
       'Intended for regular daily hand cleansing at kitchen and bathroom sinks.',
     image: productHandwashImg,
     imageAlt: 'Illustrative mockup of Zyptol Home Natural Hand Wash in a compact amber-brown pump bottle',
+    ...productExtras['natural-hand-wash'],
   },
 ];
 
@@ -138,9 +270,9 @@ export const pillars = [
   {
     id: 'calm-aesthetics',
     icon: 'Droplets',
-    title: 'Calm Visual Identity',
+    title: 'Bold Modern Identity',
     description:
-      'Inspired by forest greens, sage, warm cream, and earth tones to bring quiet harmony to daily spaces.',
+      'Distinct product accents paired with high-contrast typography and clean, unmistakable packaging presence.',
   },
   {
     id: 'built-with-intention',

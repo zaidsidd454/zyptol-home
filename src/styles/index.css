@@ -2,16 +2,28 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --zyptol-forest: #173d2b;
+  --zyptol-forest-dark: #0f2a1d;
+  --zyptol-sage: #a8b99a;
+  --zyptol-cream: #f6f2e9;
+  --zyptol-cream-light: #fbf9f4;
+  --zyptol-earth: #9a7958;
+  --zyptol-terracotta: #b8653b;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #f6f2e9;
-    color: #0f2a1d;
+    scroll-padding-top: 5.5rem;
+    background-color: var(--zyptol-cream);
+    color: var(--zyptol-forest-dark);
   }
 
   body {
     margin: 0;
     min-height: 100vh;
+    overflow-x: clip;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
 
@@ -20,11 +32,31 @@
   h3,
   h4 {
     font-family: 'Cormorant Garamond', Georgia, Cambria, serif;
+    text-wrap: balance;
+    overflow-wrap: break-word;
   }
 
   :focus-visible {
-    outline: 2px solid #9a7958;
+    outline: 2px solid var(--zyptol-earth);
     outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-forest px-8 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-cream transition-all duration-300 hover:-translate-y-0.5 hover:bg-forest-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-forest/30 bg-cream-light px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-forest transition-all duration-300 hover:-translate-y-0.5 hover:border-forest hover:bg-cream-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2;
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#B8653B] px-8 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#A1552F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8653B] focus-visible:ring-offset-2;
+  }
+
+  .section-eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.26em] text-earth;
   }
 }
 

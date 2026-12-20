@@ -5,101 +5,199 @@ import ProductDetailModal from './ProductDetailModal';
 
 export default function Products() {
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [selectedSizes, setSelectedSizes] = useState(() =>
+    Object.fromEntries(products.map((p) => [p.id, p.sizes?.[0] || '']))
+  );
+
+  const handleSizeSelect = (productId, size) => {
+    setSelectedSizes((prev) => ({ ...prev, [productId]: size }));
+  };
 
   return (
     <section id="products" className="bg-cream py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        {/* Section Header */}
-        <div className="flex flex-col justify-between gap-6 border-b border-forest/15 pb-10 md:flex-row md:items-end">
-          <div className="max-w-xl">
-            <p className="mb-4 text-xs font-medium uppercase tracking-[0.22em] text-earth">
-              The Five-Product Collection
-            </p>
-            <h2 className="font-serif text-4xl font-normal leading-tight text-forest sm:text-5xl">
-              Debut Essentials
-            </h2>
-          </div>
-          <p className="max-w-sm text-sm font-light leading-relaxed text-forest/70">
-            Five essential formulas thoughtfully designed for calm, everyday home care across every room.
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
+        {/* Editorial Section Header */}
+        <div className="max-w-3xl">
+          <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.26em] text-earth">
+            The Zyptol Collection
+          </p>
+          <h2 className="font-serif text-4xl font-normal leading-[1.06] tracking-[-0.015em] text-forest sm:text-5xl lg:text-6xl">
+            Meet Your Everyday Cleaning Essentials.
+          </h2>
+          <p className="mt-5 max-w-xl text-base font-light leading-relaxed text-forest/75 sm:text-lg">
+            Five thoughtful solutions. One beautifully clean home.
           </p>
         </div>
 
-        {/* Responsive Five-Product Grid (balanced 3 + 2 centered on desktop) */}
-        <div className="mt-14 flex flex-wrap justify-center gap-x-10 gap-y-16">
-          {products.map((product) => {
-            const waUrl = buildWhatsAppUrl(buildProductPrebookMessage(product.name));
+        {/* Editorial Responsive Grid: 2 featured wide + 3 balanced on desktop */}
+        <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          {products.map((product, index) => {
+            const activeSize = selectedSizes[product.id] || product.sizes?.[0] || '';
+            const waUrl = buildWhatsAppUrl(
+              buildProductPrebookMessage(product.name, activeSize)
+            );
+            const priceLabel =
+              product.price === null || product.price === undefined
+                ? 'Price at Launch'
+                : product.price;
+            const isLeadRow = index < 2;
 
             return (
               <article
                 key={product.id}
-                className="group flex w-full flex-col rounded-sm border border-forest/10 bg-cream-light p-4 shadow-[0_14px_40px_-22px_rgba(23,61,43,0.18)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-20px_rgba(23,61,43,0.24)] sm:p-5 md:w-[calc(50%-1.25rem)] lg:w-[calc(33.333%-1.67rem)]"
+                className={`group flex flex-col overflow-hidden rounded-[2rem] bg-cream-light shadow-[0_18px_48px_-24px_rgba(15,42,29,0.18)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-24px_rgba(15,42,29,0.26)] ${
+                  isLeadRow ? 'lg:col-span-6' : 'lg:col-span-4'
+                }`}
               >
-                <div className="relative overflow-hidden bg-cream-dark">
-                  <img
-                    src={product.image}
-                    alt={product.imageAlt}
-                    width={900}
-                    height={900}
-                    className="aspect-square w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className="absolute left-3.5 top-3.5 rounded-full bg-cream/95 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-forest shadow-sm">
-                    {product.code}
-                  </span>
-                </div>
-
-                <div className="mt-6 flex flex-1 flex-col">
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="rounded-full bg-sage-muted px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-forest/80">
-                      {product.category}
+                {/* Product-Specific Tinted Image Stage */}
+                <div
+                  className="relative overflow-hidden p-5 sm:p-7"
+                  style={{ backgroundColor: product.accentLight || '#EFECE4' }}
+                >
+                  <div className="mb-4 flex items-center justify-between gap-3">
+                    {product.tag ? (
+                      <span
+                        className="rounded-full px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white"
+                        style={{ backgroundColor: product.accentColor }}
+                      >
+                        {product.tag}
+                      </span>
+                    ) : (
+                      <span className="rounded-full bg-cream/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-forest">
+                        {product.category}
+                      </span>
+                    )}
+                    <span className="font-serif text-sm tracking-wide text-forest/50">
+                      {product.code}
                     </span>
                   </div>
 
-                  <h3 className="mt-3 font-serif text-2xl font-normal text-forest">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProduct(product)}
+                    aria-label={`View details for ${product.name}`}
+                    className="block w-full overflow-hidden rounded-2xl bg-cream-light/80 p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 sm:p-6"
+                  >
+                    <img
+                      src={product.image}
+                      alt={product.imageAlt}
+                      width={900}
+                      height={900}
+                      className="aspect-square w-full object-contain object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>
+                </div>
+
+                {/* Card Content */}
+                <div className="flex flex-1 flex-col p-6 sm:p-7">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-forest/55">
+                    {product.category}
+                  </p>
+
+                  <h3 className="mt-2 font-serif text-2xl font-medium leading-snug text-forest sm:text-3xl">
                     {product.name}
                   </h3>
+
+                  <p
+                    className="mt-1.5 text-sm font-semibold"
+                    style={{ color: product.accentColor }}
+                  >
+                    {product.hook}
+                  </p>
 
                   <p className="mt-3 flex-1 text-sm font-light leading-relaxed text-forest/75">
                     {product.description}
                   </p>
 
-                  <div className="mt-7 flex items-center justify-between gap-4 border-t border-forest/15 pt-5">
+                  {/* Interactive Size Selector */}
+                  {product.sizes?.length > 0 && (
+                    <div className="mt-6">
+                      <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-forest/55">
+                        Size
+                      </p>
+                      <div
+                        className="flex flex-wrap gap-2"
+                        role="group"
+                        aria-label={`Select size for ${product.name}`}
+                      >
+                        {product.sizes.map((size) => {
+                          const isSelected = size === activeSize;
+                          return (
+                            <button
+                              key={size}
+                              type="button"
+                              onClick={() => handleSizeSelect(product.id, size)}
+                              aria-pressed={isSelected}
+                              style={
+                                isSelected
+                                  ? {
+                                      backgroundColor: product.accentColor,
+                                      borderColor: product.accentColor,
+                                      color: product.textColor,
+                                    }
+                                  : undefined
+                              }
+                              className={`min-h-[38px] rounded-full border px-4 py-1.5 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-1 ${
+                                isSelected
+                                  ? 'shadow-sm'
+                                  : 'border-forest/20 bg-cream text-forest hover:border-forest/50'
+                              }`}
+                            >
+                              {size}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Price & Details Row */}
+                  <div className="mt-6 flex items-center justify-between gap-4 border-t border-forest/10 pt-5">
+                    <span className="text-xs font-semibold uppercase tracking-[0.14em] text-forest/80">
+                      {priceLabel}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProduct(product)}
+                      className="text-xs font-semibold uppercase tracking-[0.14em] text-earth underline decoration-earth/40 underline-offset-4 transition-colors hover:text-forest"
+                    >
+                      View Details
+                    </button>
+                  </div>
+
+                  {/* WhatsApp Pre-book CTA */}
+                  <div className="mt-4">
                     {waUrl ? (
                       <a
                         href={waUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-forest transition-colors hover:text-earth"
+                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-cream transition-colors hover:bg-forest-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2"
                       >
-                        <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                        <MessageCircle className="h-4 w-4 text-sage-light" aria-hidden="true" />
                         Pre-book on WhatsApp
-                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </a>
                     ) : (
                       <a
                         href="#prebook"
-                        className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-forest transition-colors hover:text-earth"
+                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-cream transition-colors hover:bg-forest-light"
                       >
                         Pre-book Interest
-                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </a>
                     )}
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProduct(product)}
-                      className="text-xs font-medium uppercase tracking-[0.14em] text-earth underline decoration-earth/40 underline-offset-4 transition-colors hover:text-forest"
-                    >
-                      View Details
-                    </button>
                   </div>
                 </div>
               </article>
             );
           })}
         </div>
-        <p className="mt-10 text-center text-[11px] tracking-wide text-forest/55">
-          Illustrative mockup — final product packaging may vary.
+
+        <p className="mt-12 text-center text-[11px] uppercase tracking-[0.16em] text-forest/50">
+          Illustrative mockups — final product packaging may vary.
         </p>
       </div>
 

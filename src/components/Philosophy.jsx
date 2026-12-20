@@ -1,48 +1,40 @@
-import philosophyBgImg from '../assets/about-sanctuary.jpg';
+import philosophyBotanicalImg from '../assets/philosophy-botanical.jpg';
 
 export default function Philosophy() {
   return (
     <section
       id="philosophy"
-      className="relative overflow-hidden border-y border-forest/10 bg-cream py-28 text-forest md:py-40"
+      className="relative overflow-hidden bg-forest py-24 text-cream md:py-32"
     >
-      <img
-        src={philosophyBgImg}
-        alt="Sunlit modern home interior with warm limestone walls, folded unbleached linen, and soft natural shadows"
-        className="absolute inset-0 h-full w-full object-cover object-center"
-        loading="lazy"
-        decoding="async"
-      />
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(180deg, rgba(22,34,26,0.36) 0%, rgba(22,34,26,0.46) 50%, rgba(22,34,26,0.38) 100%)',
-        }}
-        aria-hidden="true"
-      />
-
-      <div className="relative mx-auto max-w-4xl px-6 lg:px-10">
-        <div className="rounded-sm border border-forest/10 bg-cream/90 px-7 py-12 text-center shadow-[0_24px_60px_-20px_rgba(15,42,29,0.35)] backdrop-blur-sm sm:px-14 sm:py-16">
-          <p className="mb-7 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.26em] text-earth-dark">
-            <span className="h-px w-8 bg-earth/70" aria-hidden="true" />
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-10">
+        {/* Statement Column */}
+        <div className="lg:col-span-7">
+          <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.26em] text-sage-light">
             Brand Philosophy
-            <span className="h-px w-8 bg-earth/70" aria-hidden="true" />
           </p>
 
-          <blockquote className="font-serif text-3xl font-medium leading-[1.24] text-forest-dark sm:text-5xl lg:text-[3.25rem]">
-            “A well-cared-for home should feel grounded, quiet, and deeply restorative—never rushed or overwhelmed.”
+          <blockquote className="font-serif text-3xl font-normal leading-[1.16] text-cream sm:text-5xl lg:text-[3.4rem]">
+            &ldquo;A well-cared-for home should feel grounded, quiet, and deeply restorative&mdash;never rushed or overwhelmed.&rdquo;
           </blockquote>
 
-          <div className="mx-auto my-9 flex items-center justify-center gap-3" aria-hidden="true">
-            <span className="h-px w-12 bg-sage-dark/60" />
-            <span className="h-1.5 w-1.5 rounded-full bg-earth-dark" />
-            <span className="h-px w-12 bg-sage-dark/60" />
-          </div>
+          <div className="my-8 h-px w-16 bg-sage/60" aria-hidden="true" />
 
-          <p className="mx-auto max-w-xl text-sm font-normal leading-relaxed text-forest-dark/85 sm:text-base">
-            Inspired by the calm textures of nature—sage foliage, warm limestone, and unbleached linen—Zyptol Home approaches home care with restraint and respect for the spaces we inhabit.
+          <p className="max-w-xl text-base font-light leading-relaxed text-cream/80">
+            Inspired by the calm textures of nature&mdash;sage foliage, warm limestone, and unbleached linen&mdash;Zyptol Home approaches home care with restraint and respect for the spaces we inhabit.
           </p>
+        </div>
+
+        {/* Asymmetric Botanical Image Column */}
+        <div className="lg:col-span-5">
+          <div className="overflow-hidden rounded-[2rem] border border-cream/15 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)]">
+            <img
+              src={philosophyBotanicalImg}
+              alt="Botanical eucalyptus and sage leaves in soft morning mist"
+              className="aspect-[4/5] w-full object-cover object-center transition-transform duration-700 ease-out hover:scale-[1.03]"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         </div>
       </div>
     </section>
